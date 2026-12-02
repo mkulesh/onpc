@@ -219,12 +219,19 @@ class TrackState
             _coverUrl = msg.url;
             msg.loadFromUrl().then((image)
             {
-                _cover = image;
-                _coverPending = false;
-                if (_coverDownloadFinished != null)
+                if (_coverUrl == msg.url)
                 {
-                    Logging.info(this, "image loaded: " + msg.url!);
-                    _coverDownloadFinished!(true, JacketArtMsg.CODE);
+                    _cover = image;
+                    _coverPending = false;
+                    if (_coverDownloadFinished != null)
+                    {
+                        Logging.info(this, "image loaded: " + msg.url!);
+                        _coverDownloadFinished!(true, JacketArtMsg.CODE);
+                    }
+                }
+                else
+                {
+                    Logging.info(this, "stale image ignored: " + msg.url!);
                 }
             });
             return true;

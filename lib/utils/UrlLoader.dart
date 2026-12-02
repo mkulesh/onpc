@@ -36,17 +36,29 @@ class UrlLoader
 {
     static const int LF = 0x0A;
     static const int CR = 0x0D;
+    static const Duration _RETRY_DURATION = Duration(milliseconds: 500);
 
-    Future<Uint8List?> loadFromUrl(String url, {bool info = true})
+    Future<Uint8List?> loadFromUrl(String url, {bool info = true, int retries = 2})
     {
         if (info)
         {
             Logging.info(this, "loading data from URL: " + url.toString());
         }
-        return http.get(Uri.parse(url)).then((response)
+        return http.get(Uri.parse(url)).then((response) async
         {
             try
             {
+                if (response.statusCode == 503 && retries > 0)
+                {
+                    Logging.info(this, "-> HTTP 503 Service Unavailable, retrying in $_RETRY_DURATION... ($retries left)");
+                    await Future.delayed(_RETRY_DURATION);
+                    return await loadFromUrl(url, info: false, retries: retries - 1);
+                }
+                if (response.statusCode != 200)
+                {
+                    Logging.info(this, "-> HTTP error: ${response.statusCode} ${response.reasonPhrase}");
+                    return null;
+                }
                 final Uint8List r = response.bodyBytes;
                 final int offset = _getUrlHeaderLength(r);
                 final int length = r.length - offset;
