@@ -18,6 +18,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:onpc/config/Configuration.dart';
 import 'package:onpc/constants/Dimens.dart';
 import 'package:onpc/constants/Strings.dart';
 import 'package:onpc/constants/Version.dart';
@@ -49,6 +50,13 @@ class OnpcGuiActions extends OnpcTestLog {
     expect(fab, findsOneWidget);
     final app.MusicControllerApp mainWidget = fab.evaluate().first.widget as app.MusicControllerApp;
     return mainWidget.viewContext.stateManager;
+  }
+
+  Configuration getConfiguration() {
+    final Finder fab = find.byType(app.MusicControllerApp);
+    expect(fab, findsOneWidget);
+    final app.MusicControllerApp mainWidget = fab.evaluate().first.widget as app.MusicControllerApp;
+    return mainWidget.viewContext.configuration;
   }
 
   String getReturnString() => Strings.cmd_description_return;

@@ -15,6 +15,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:onpc/config/CfgAppSettings.dart';
+import 'package:onpc/config/Configuration.dart';
 import 'package:onpc/constants/Strings.dart';
 import 'package:onpc/utils/Pair.dart';
 import 'package:onpc/utils/Platform.dart';
@@ -436,9 +438,16 @@ class OnpcAppSetup {
       await tu.navigateToMedia([
         tu.getReturnString(),
         tu.getReturnString(),
-        "My Albums",
-        'Владимир Высоцкий и ансамбль "Мелодия" / Vladimir Vysotsky'
+        "My Albums"
       ], ensureVisible: true);
+      final Configuration conf = tu.getConfiguration();
+      if (conf.appSettings.mediaSortMode == MediaSortMode.ARTIST_ALBUM) {
+        await tu.findAndTap(() => find.byTooltip(Strings.cmd_description_sort), waitFor: true);
+      }
+      final String vysotskyAlbum = 'Владимир Высоцкий и ансамбль "Мелодия" / Vladimir Vysotsky';
+      await tu.ensureVisibleInList(vysotskyAlbum, find.byType(ListView),
+            () => find.textContaining("Коллаж"), OnpcTestUtils.LIST_DRAG_OFFSET);
+      await tu.findAndTap(() => find.text(vysotskyAlbum), ensureAfter: () => find.text(VYSOTSKY.item1));
       await tu.contextMenu(VYSOTSKY.item1, "Create shortcut", waitFor: true);
 
       // Rock & Roll
