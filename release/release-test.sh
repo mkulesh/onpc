@@ -36,7 +36,7 @@ test_mac() {
     rm -f "$HOME"/Library/Containers/com.mkulesh.onpc/Data/*.log
     run_session "macos" "$CFG_FILE_MACOS" "$FLUTTER_ARGS"
     echo "Moving application logs"
-    mv "$HOME"/Library/Containers/com.mkulesh.onpc/Data/release-test.log release
+    mv "$HOME"/Library/Containers/com.mkulesh.onpc/Data/release-test.log release/release-test-macos.log
     echo "Copying configuration file"
     mkdir -p "$CFG_FILE_SAVED"
     cp "$CFG_FILE_MACOS" "$CFG_FILE_SAVED"
@@ -49,7 +49,7 @@ test_linux() {
     rm -f release-test.log
     run_session "linux" "$CFG_FILE_LINUX" "$FLUTTER_ARGS"
     echo "Moving application logs"
-    mv release-test.log release
+    mv release-test.log release/release-test-linux.log
     echo "Copying configuration file"
     mkdir -p "$CFG_FILE_SAVED"
     cp "$CFG_FILE_LINUX" "$CFG_FILE_SAVED"
@@ -64,7 +64,7 @@ test_windows() {
     rm -f release-test.log
     run_session "windows" "$CFG_FILE_WINDOWS" "$FLUTTER_ARGS"
     echo "Moving application logs"
-    mv release-test.log release
+    mv release-test.log release/release-test-windows.log
     echo "Copying configuration file"
     mkdir -p "$CFG_FILE_SAVED"
     cp "$CFG_FILE_WINDOWS" "$CFG_FILE_SAVED"

@@ -1,7 +1,7 @@
-Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test date: 2026-11-27 18:02:28.685445
+Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test date: 2026-12-05 09:14:11.609003
 [START - Initial Search]
     Tap: widget with text "192.168.1.80:60128"
-    Result: PASSED in 6 seconds
+    Result: PASSED in 5 seconds
 [END - Initial Search]
 [START - About Screen]
     [START - Open driver menu: About]
@@ -77,7 +77,6 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Setting text: "My Denon AVR", number of fields = 3, field index = 2
         Tap: widget with text "OK", delay = 5
     [END - Save connection: My Denon AVR/192.168.1.82]
-    Tap: widget with widget matching predicate
     [START - Change inputs]
         [START - Open settings: Input selectors]
             [START - Open driver menu: Settings]
@@ -231,7 +230,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
             Tap: widget with text "Main"
         [END - Open driver menu: Main]
     [END - Rename zone[1] to To Onkyo]
-    Result: PASSED in 141 seconds
+    Result: PASSED in 140 seconds
 [END - Initial Setup of Denon AVR]
 [START - Building Favourites for Denon AVR]
     [START - Open tab: SHORTCUTS]
@@ -497,7 +496,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Tap: widget with text "Delete"
     [END - Open context menu: 5 - 93.80 MHz]
     Tap: widget with text "Deezer Classic Rock", delay = 5
-    Result: PASSED in 198 seconds
+    Result: PASSED in 201 seconds
 [END - Building Favourites for Denon AVR]
 [START - Initial Setup of Onkyo Box]
     [START - Save connection: My Onkyo Box/192.168.1.81]
@@ -511,7 +510,6 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Setting text: "My Onkyo Box", number of fields = 3, field index = 2
         Tap: widget with text "OK", delay = 5
     [END - Save connection: My Onkyo Box/192.168.1.81]
-    Tap: widget with widget matching predicate
     [START - Change services]
         [START - Open settings: Network services]
             [START - Open driver menu: Settings]
@@ -609,7 +607,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         [END - Test slider: Main:]
         Tap: widget with text "OK"
     [END - Set maximum volume]
-    Result: PASSED in 86 seconds
+    Result: PASSED in 85 seconds
 [END - Initial Setup of Onkyo Box]
 [START - Initial Setup of Onkyo Player]
     [START - Save connection: My Onkyo Player/192.168.1.80]
@@ -827,16 +825,16 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Tap: widget with text "Create shortcut"
     [END - Open context menu: Personal Jesus / Depeche Mode]
     [START - Navigate to media]
-        Path: [Return, Return, My Albums, Владимир Высоцкий и ансамбль "Мелодия" / Vladimir Vysotsky]
+        Path: [Return, Return, My Albums]
         Ensure item in list: Return
         Tap: widget with type "ListTile" that are ancestors of widget with text "Return", delay = 0
         Ensure item in list: Return
         Tap: widget with type "ListTile" that are ancestors of widget with text "Return", delay = 0
         Ensure item in list: My Albums
         Tap: widget with type "ListTile" that are ancestors of widget with text "My Albums", delay = 0
-        Ensure item in list: Владимир Высоцкий и ансамбль "Мелодия" / Vladimir Vysotsky
-        Tap: widget with type "ListTile" that are ancestors of widget with text "Владимир Высоцкий и ансамбль "Мелодия" / Vladimir Vysotsky", delay = 0
     [END - Navigate to media]
+    Ensure item in list: Владимир Высоцкий и ансамбль "Мелодия" / Vladimir Vysotsky
+    Tap: widget with text "Владимир Высоцкий и ансамбль "Мелодия" / Vladimir Vysotsky"
     [START - Open context menu: Цыганский романс "Кони привередливые"]
         Tap: widget with text "Цыганский романс "Кони привередливые""
         Tap: widget with text "Create shortcut"
@@ -975,7 +973,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Tap: widget with text "OK"
     [END - Rename shortcuts]
     Tap: widget with text "Franz Ferdinand on DLNA", delay = 5
-    Result: PASSED in 230 seconds
+    Result: PASSED in 228 seconds
 [END - Building Favourites for Onkyo Player]
 [START - Set Onkyo RI devices]
     [START - Open tab: RI]
@@ -1049,7 +1047,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     Tap: widget with widget matching predicate, delay = 5
     Tap: widget with widget matching predicate, delay = 5
     Move slider: min = 0.0, max = 324.0, value = 36.0
-    Move slider: min = 0.0, max = 324.0, value = 39.0
+    Move slider: min = 0.0, max = 324.0, value = 156.0
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
@@ -1300,9 +1298,8 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
 [START - Denon: Audio Control for main zone]
     Tap: widget with widget matching predicate
     [START - Test slider: Master volume:]
-        Move slider: min = 0.0, max = 60.0, value = 18.0
-        Move slider: min = 0.0, max = 60.0, value = 9.0
-        Move slider: min = 0.0, max = 60.0, value = 1.0
+        Move slider: min = 0.0, max = 60.0, value = 16.0
+        Move slider: min = 0.0, max = 60.0, value = 8.0
         Move slider: min = 0.0, max = 60.0, value = 0.0
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
@@ -1342,7 +1339,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
     Tap: widget with text "OK"
-    Result: PASSED in 59 seconds
+    Result: PASSED in 57 seconds
 [END - Denon: Audio Control for main zone]
 [START - Denon: Play from Queue]
     [START - Open tab: MEDIA]
@@ -1409,7 +1406,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Tap: widget with widget matching predicate
         Tap: widget with type "ListTile" that are ancestors of widget with text "Favorite", delay = 0
     [END - Navigate to media]
-    Result: PASSED in 27 seconds
+    Result: PASSED in 26 seconds
 [END - Denon: Test HEOS favorites]
 [START - Denon: Play from Deezer]
     [START - Navigate to media]
@@ -1454,12 +1451,12 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     Tap: widget with widget matching predicate
     Setting text: "Muse", number of fields = 1, field index = 0
     [START - Open context menu: Muse]
-        Tap: 8 widgets with text "Muse", index 6
+        Tap: 7 widgets with text "Muse", index 5
         Tap: widget with text "Hide empty items"
     [END - Open context menu: Muse]
-    Initial number of items: 7
+    Initial number of items: 6
     Final number of items: 3
-    Result: PASSED in 37 seconds
+    Result: PASSED in 36 seconds
 [END - Denon: Hide empty items]
 [START - Denon: Change listening modes]
     [START - Change listening mode]
@@ -1509,7 +1506,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Tap: widget with widget matching predicate
         Tap: widget with widget matching predicate
     [END - Change listening mode]
-    Result: PASSED in 49 seconds
+    Result: PASSED in 48 seconds
 [END - Denon: Change listening modes]
 [START - Denon: Play from DAB]
     [START - Play shortcut: BOB! on DAB]
@@ -1625,8 +1622,9 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
     [END - Test slider: Main:]
     [START - Test slider: To Onkyo:]
-        Move slider: min = 0.0, max = 60.0, value = 37.0
-        Move slider: min = 0.0, max = 60.0, value = 16.0
+        Move slider: min = 0.0, max = 60.0, value = 50.0
+        Move slider: min = 0.0, max = 60.0, value = 28.0
+        Move slider: min = 0.0, max = 60.0, value = 8.0
         Move slider: min = 0.0, max = 60.0, value = 0.0
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
@@ -1634,7 +1632,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
     Tap: widget with text "OK"
-    Result: PASSED in 72 seconds
+    Result: PASSED in 74 seconds
 [END - Denon: All zone stereo]
 [START - Denon: Create playlist]
     [START - Open tab: MEDIA]
