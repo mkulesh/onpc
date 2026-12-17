@@ -1,6 +1,6 @@
 /*
  * Enhanced Music Controller
- * Copyright (C) 2019-2025 by Mikhail Kulesh
+ * Copyright (C) 2019-2026 by Mikhail Kulesh
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU
  * General Public License as published by the Free Software Foundation, either version 3 of the License,
@@ -16,6 +16,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:onpc/config/Configuration.dart';
 import 'package:onpc/constants/Strings.dart';
 import 'package:onpc/utils/Pair.dart';
 import 'package:onpc/utils/Platform.dart';
@@ -76,7 +77,10 @@ class OnpcTestUtils extends OnpcGuiActions {
   static const Offset LIST_DRAG_OFFSET_UP = Offset(0, 300);
 
   // Screen offsets
-  static const Offset _TOP_LEFT = Offset(30, 30);
+  Offset get _TOP_LEFT {
+    final double topPadding = tester.view.padding.top / tester.view.devicePixelRatio;
+    return Offset(30, topPadding + 28);
+  }
 
   OnpcTestUtils(final WidgetTester tester) : super(tester);
 
@@ -143,6 +147,10 @@ class OnpcTestUtils extends OnpcGuiActions {
 
   Future<void> openTab(String s, {bool swipeLeft = false, bool swipeRight = false, OnFind? ensureAfter}) async {
     startMethod("Open tab: " + s);
+    final Configuration conf = getConfiguration();
+    if (conf.appSettings.openedTab.name.toUpperCase() == s.toUpperCase()) {
+      log("skipped since already open");
+    }
     if (swipeLeft) {
       await tester.drag(find.widgetWithText(Tab, "SHORTCUTS"), Offset(200, 0), warnIfMissed: false);
       await stepDelayMs();
@@ -152,7 +160,15 @@ class OnpcTestUtils extends OnpcGuiActions {
       await stepDelayMs();
     }
     await findAndTap(() => find.widgetWithText(Tab, s), ensureAfter: ensureAfter, waitFor: true);
+    await tester.pumpAndSettle();
     endMethod();
+  }
+
+  Future<void> reopenTabs(String t1, String t2) async {
+      await openTab(t1);
+      if (t1 != t2) {
+        await openTab(t2);
+      }
   }
 
   Future<void> navigateToMedia(List<String> list,
@@ -214,6 +230,7 @@ class OnpcTestUtils extends OnpcGuiActions {
   Future<void> contextMenu(String item, String menu,
       {bool waitFor = false, OnFind? ensureAfter, List<String>? checkItems, int num = 1, int idx = 0}) async {
     startMethod("Open context menu: " + item);
+    await tester.pumpAndSettle();
     await findAndTap(() => find.text(item),
         waitFor: waitFor, rightClick: true, num: num, idx: idx, ensureAfter: () => find.text(menu));
     if (checkItems != null) {
@@ -410,7 +427,7 @@ class OnpcTestUtils extends OnpcGuiActions {
       {String ensureItem = ""}) async {
     startMethod("Rename shortcuts");
     await openTab("SHORTCUTS");
-    await stepDelaySec(SHORT_DELAY);
+    await stepDelayMs();
     if (ensureItem.isNotEmpty) {
       await ensureVisibleInList(
           ensureItem, find.byType(ReorderableListView), () => find.text(ensureItem), LIST_DRAG_OFFSET);

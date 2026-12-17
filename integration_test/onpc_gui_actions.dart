@@ -1,6 +1,6 @@
 /*
  * Enhanced Music Controller
- * Copyright (C) 2019-2025 by Mikhail Kulesh
+ * Copyright (C) 2019-2026 by Mikhail Kulesh
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU
  * General Public License as published by the Free Software Foundation, either version 3 of the License,
@@ -104,6 +104,7 @@ class OnpcGuiActions extends OnpcTestLog {
 
   Future<void> ensureVisibleInList(String title, final Finder list, OnFind finder, Offset dragOffset) async {
     log("Ensure item in list: " + title);
+    await tester.pumpAndSettle();
     expect(list, findsOneWidget);
     final int start = DateTime.now().millisecondsSinceEpoch;
     while (finder().evaluate().isEmpty) {
@@ -168,7 +169,8 @@ class OnpcGuiActions extends OnpcTestLog {
     if (rightClick && Platform.isDesktop) {
       await tester.tap(fab.at(idx), buttons: 0x02, warnIfMissed: false);
     } else if (rightClick && Platform.isMobile) {
-      await tester.longPress(fab.at(idx), warnIfMissed: true);
+      final Offset center = tester.getCenter(fab.at(idx));
+      await tester.longPressAt(center);
       await tester.pumpAndSettle();
     } else {
       await tester.tap(fab.at(idx), buttons: 0x01, warnIfMissed: false);
@@ -234,6 +236,8 @@ class OnpcGuiActions extends OnpcTestLog {
     final Finder fab = find.byWidgetPredicate((widget) => widget is TextFormField);
     expect(fab, findsNWidgets(num));
     await tester.enterText(fab.at(idx), name);
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
     await stepDelayMs();
   }
 
@@ -290,7 +294,7 @@ class OnpcGuiActions extends OnpcTestLog {
         // Mobile: Requires long press to pick up the item before dragging
         final Offset startLocation = tester.getCenter(drags[i]);
         final TestGesture gesture = await tester.startGesture(startLocation);
-        await tester.pump(Duration(milliseconds: 1000));
+        await tester.pump(const Duration(milliseconds: 600));
         await gesture.moveBy(dragOffset);
         await tester.pumpAndSettle();
         await gesture.up();

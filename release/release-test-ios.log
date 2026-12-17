@@ -1,0 +1,1017 @@
+Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 2026-12-17 12:03:48.867844
+[START - Initial Search]
+    Tap: widget with text "192.168.1.80:60128"
+    Result: PASSED in 4 seconds
+[END - Initial Search]
+[START - About Screen]
+    [START - Open driver menu: About]
+        Open application drawer
+        Tap: widget with text "About"
+    [END - Open driver menu: About]
+    Open previous screen
+    Result: PASSED in 2 seconds
+[END - About Screen]
+[START - Change Basic Settings]
+    [START - Open driver menu: Settings]
+        Open application drawer
+        Tap: widget with text "Settings"
+    [END - Open driver menu: Settings]
+    [START - Change parameter: Theme]
+        Ensure item in list: Theme
+        Tap: widget with text "Theme"
+        Tap: widget with text containing Light (Purple and Green)
+    [END - Change parameter: Theme]
+    [START - Change parameter: App language]
+        Ensure item in list: App language
+        Tap: widget with text "App language"
+        Tap: widget with text containing English
+    [END - Change parameter: App language]
+    [START - Change parameter: Sound control]
+        Ensure item in list: Sound control
+        Tap: widget with text "Sound control"
+        Tap: widget with text containing Automatic
+        Tap: widget with text "OK"
+    [END - Change parameter: Sound control]
+    [START - Change parameter: Master volume unit]
+        Ensure item in list: Master volume unit
+        Tap: widget with text "Master volume unit"
+        Tap: widget with text containing Relative (dB)
+        Tap: widget with text "OK"
+    [END - Change parameter: Master volume unit]
+    [START - Change parameter: Album's cover click behaviour]
+        Ensure item in list: Album's cover click behaviour
+        Tap: widget with text "Album's cover click behaviour"
+        Tap: widget with text containing Audio muting
+    [END - Change parameter: Album's cover click behaviour]
+    Open previous screen
+    Result: PASSED in 22 seconds
+[END - Change Basic Settings]
+[START - Change Tab Layout]
+    [START - Open driver menu: Tab layout]
+        Open application drawer
+        Tap: widget with text "Tab layout"
+    [END - Open driver menu: Tab layout]
+    Drag item: File information -> drag Offset(0.0, -600.0)
+    Open previous screen
+    Result: PASSED in 5 seconds
+[END - Change Tab Layout]
+[START - Initial Setup of Denon AVR]
+    [START - Save connection: My Denon AVR/192.168.1.82]
+        [START - Open driver menu: Connect]
+            Open application drawer
+            Tap: widget with text "Connect"
+        [END - Open driver menu: Connect]
+        Setting text: "192.168.1.82", number of fields = 3, field index = 0
+        Tap: widget with widget matching predicate (ignoring all but index 1)
+        Tap: widget with text "Save connection"
+        Setting text: "My Denon AVR", number of fields = 3, field index = 2
+        Tap: widget with text "OK", delay = 5
+    [END - Save connection: My Denon AVR/192.168.1.82]
+    [START - Change inputs]
+        [START - Open settings: Input selectors]
+            [START - Open driver menu: Settings]
+                Open application drawer
+                Tap: widget with text "Settings"
+            [END - Open driver menu: Settings]
+            Ensure item in list: Input selectors
+            Tap: widget with text "Input selectors"
+        [END - Open settings: Input selectors]
+        [START - Open context menu: HEOS MUSIC]
+            Tap: widget with text "HEOS MUSIC", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: HEOS MUSIC]
+        Setting text: "NET", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        [START - Open context menu: BLUETOOTH]
+            Tap: widget with text "BLUETOOTH", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: BLUETOOTH]
+        Setting text: "BT", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Change checkbox: Blu-ray, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'BD'>]), delay = 0
+        Drag item: Blu-ray -> drag Offset(0.0, 600.0)
+        [START - Open context menu: TV Audio]
+            Tap: widget with text "TV Audio", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: TV Audio]
+        Setting text: "PC", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        [START - Open context menu: Onkyo]
+            Tap: widget with text "Onkyo", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: Onkyo]
+        Setting text: "ONKYO", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Change checkbox: Media Player, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'MPLAY'>]), delay = 0
+        Drag item: Media Player -> drag Offset(0.0, 600.0)
+        Change checkbox: Game, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'GAME'>]), delay = 0
+        Drag item: Game -> drag Offset(0.0, 600.0)
+        [START - Open context menu: DRS610]
+            Tap: widget with text "DRS610", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: DRS610]
+        Setting text: "TAPE", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Change checkbox: Phono, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'PHONO'>]), delay = 0
+        Drag item: Phono -> drag Offset(0.0, 600.0)
+        Open previous screen
+        Open previous screen
+    [END - Change inputs]
+    [START - Change services]
+        [START - Open settings: Network services]
+            [START - Open driver menu: Settings]
+                Open application drawer
+                Tap: widget with text "Settings"
+            [END - Open driver menu: Settings]
+            Ensure item in list: Network services
+            Tap: widget with text "Network services"
+        [END - Open settings: Network services]
+        Drag item: Play List -> drag Offset(0.0, -600.0)
+        Drag item: Tidal -> drag Offset(0.0, -600.0)
+        Drag item: TuneIn Radio -> drag Offset(0.0, -600.0)
+        Drag item: Deezer -> drag Offset(0.0, -600.0)
+        Drag item: Local Music -> drag Offset(0.0, -600.0)
+        Change checkbox: Spotify, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'HS4'>]), delay = 0
+        Drag item: Spotify -> drag Offset(0.0, 600.0)
+        Change checkbox: Amazon Music, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'HS13'>]), delay = 0
+        Drag item: Amazon Music -> drag Offset(0.0, 600.0)
+        Change checkbox: Soundcloud, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'HS9'>]), delay = 0
+        Drag item: Soundcloud -> drag Offset(0.0, 600.0)
+        Change checkbox: History, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'HS1026'>]), delay = 0
+        Drag item: History -> drag Offset(0.0, 600.0)
+        Open previous screen
+        Open previous screen
+    [END - Change services]
+    [START - Change listening modes]
+        [START - Open settings: Listening modes]
+            [START - Open driver menu: Settings]
+                Open application drawer
+                Tap: widget with text "Settings"
+            [END - Open driver menu: Settings]
+            Ensure item in list: Listening modes
+            Tap: widget with text "Listening modes"
+        [END - Open settings: Listening modes]
+        Drag item: Stereo -> drag Offset(0.0, -600.0)
+        Change checkbox: Auto, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'AUTO'>]), delay = 0
+        Change checkbox: Dolby Digital, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'DOLBY DIGITAL'>]), delay = 0
+        Change checkbox: DTS Surround, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'DTS SURROUND'>]), delay = 0
+        Change checkbox: Auro 3D, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'AURO3D'>]), delay = 0
+        Change checkbox: Auro 2D SURR, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'AURO2DSURR'>]), delay = 0
+        Change checkbox: MCH Stereo, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'MCH STEREO'>]), delay = 0
+        Change checkbox: Wide Screen, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'WIDE SCREEN'>]), delay = 0
+        Change checkbox: Super Stadium, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'SUPER STADIUM'>]), delay = 0
+        Change checkbox: Rock Arena, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'ROCK ARENA'>]), delay = 0
+        Change checkbox: Jazz Club, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'JAZZ CLUB'>]), delay = 0
+        Change checkbox: Classic Concert, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'CLASSIC CONCERT'>]), delay = 0
+        Change checkbox: Mono Movie, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'MONO MOVIE'>]), delay = 0
+        Change checkbox: Matrix, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'MATRIX'>]), delay = 0
+        Change checkbox: Video Game, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'VIDEO GAME'>]), delay = 0
+        Change checkbox: Virtual, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'VIRTUAL'>]), delay = 0
+        Open previous screen
+        Open previous screen
+    [END - Change listening modes]
+    [START - Set maximum volume]
+        [START - Open tab: LISTEN]
+            skipped since already open
+            Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+        [END - Open tab: LISTEN]
+        Tap: widget with widget matching predicate
+        Tap: widget with widget matching predicate
+        [START - Test slider: Main:]
+            Move slider: min = 1.0, max = 120.0, value = 120.0
+            Move slider: min = 1.0, max = 120.0, value = 55.0
+            Move slider: min = 1.0, max = 120.0, value = 1.0
+            Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+            Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        [END - Test slider: Main:]
+        Tap: widget with text "OK"
+    [END - Set maximum volume]
+    [START - Rename zone[1] to To Onkyo]
+        Open application drawer
+        Tap: 2 widgets with widget matching predicate, index 1
+        Setting text: "To Onkyo", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Close application drawer
+        [START - Open driver menu: To Onkyo]
+            Open application drawer
+            Tap: widget with text "To Onkyo"
+        [END - Open driver menu: To Onkyo]
+        [START - Open driver menu: Main]
+            Open application drawer
+            Tap: widget with text "Main"
+        [END - Open driver menu: Main]
+    [END - Rename zone[1] to To Onkyo]
+    Result: PASSED in 174 seconds
+[END - Initial Setup of Denon AVR]
+[START - Building Favourites for Denon AVR]
+    [START - Open tab: SHORTCUTS]
+        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+    [END - Open tab: SHORTCUTS]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: widget with text "NET"
+    [START - Open tab: MEDIA]
+        skipped since already open
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Local Music, Kontron DLNA Server, Music]
+        Tap: widget with widget matching predicate
+        Ensure item in list: Local Music
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Local Music", delay = 0
+        Ensure item in list: Kontron DLNA Server
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Kontron DLNA Server", delay = 0
+        Ensure item in list: Music
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Music", delay = 0
+    [END - Navigate to media]
+    [START - Open context menu: Artist]
+        Tap: widget with text "Artist", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Artist]
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Local Music, Denon AVR, Genres, Акустика<S>Эстрада, Владимир Высоцкий, Владимир Высоцкий и ансамбль 'Мелодия']
+        Tap: widget with widget matching predicate
+        Ensure item in list: Local Music
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Local Music", delay = 0
+        Ensure item in list: Denon AVR
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Denon AVR", delay = 0
+        Ensure item in list: Genres
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Genres", delay = 0
+        Split: [Акустика, Эстрада]
+        Ensure item in list: Эстрада
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Акустика", delay = 0
+        Ensure item in list: Владимир Высоцкий
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Владимир Высоцкий", delay = 0
+        Ensure item in list: Владимир Высоцкий и ансамбль 'Мелодия'
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Владимир Высоцкий и ансамбль 'Мелодия'", delay = 0
+    [END - Navigate to media]
+    [START - Open context menu: Цыганский романс 'Кони привередливые']
+        Tap: widget with text "Цыганский романс 'Кони привередливые'", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Цыганский романс 'Кони привередливые']
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Local Music, Kontron DLNA Server, Music, Artist, Muse<S>Mylene Farmer]
+        Tap: widget with widget matching predicate
+        Ensure item in list: Local Music
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Local Music", delay = 0
+        Ensure item in list: Kontron DLNA Server
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Kontron DLNA Server", delay = 0
+        Ensure item in list: Music
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Music", delay = 0
+        Ensure item in list: Artist
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Artist", delay = 0
+        Split: [Muse, Mylene Farmer]
+        Ensure item in list: Mylene Farmer
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Muse", delay = 0
+    [END - Navigate to media]
+    [START - Open context menu: - All Albums -]
+        Tap: widget with text "- All Albums -", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: - All Albums -]
+    [START - Rename shortcuts]
+        [START - Open tab: SHORTCUTS]
+            Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+        [END - Open tab: SHORTCUTS]
+        Ensure item in list: Artist
+        [START - Open context menu: Artist]
+            Tap: widget with text "Artist", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: Artist]
+        Setting text: "Artists on DLNA", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Ensure item in list: - All Albums -
+        [START - Open context menu: - All Albums -]
+            Tap: widget with text "- All Albums -", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: - All Albums -]
+        Setting text: "Muse on DLNA", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Ensure item in list: Цыганский романс 'Кони привередливые'
+        [START - Open context menu: Цыганский романс 'Кони привередливые']
+            Tap: widget with text "Цыганский романс 'Кони привередливые'", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: Цыганский романс 'Кони привередливые']
+        Setting text: "В.Высоцкий", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+    [END - Rename shortcuts]
+    [START - Open tab: SHORTCUTS]
+        skipped since already open
+        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+    [END - Open tab: SHORTCUTS]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Deezer, My Playlists]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Deezer", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "My Playlists", delay = 0
+    [END - Navigate to media]
+    [START - Open context menu: Onkyo playlist]
+        Tap: widget with text "Onkyo playlist", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Onkyo playlist]
+    [START - Open context menu: Favourite tracks]
+        Tap: widget with text "Favourite tracks", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Favourite tracks]
+    [START - Navigate to media]
+        Path: [Return, Radio Channels, Rock<S>Soul & Funk]
+        Ensure item in list: Return
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Return", delay = 0
+        Ensure item in list: Radio Channels
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Radio Channels", delay = 0
+        Split: [Rock, Soul & Funk]
+        Ensure item in list: Soul & Funk
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Rock", delay = 0
+        Ensure item in list: Final item
+    [END - Navigate to media]
+    [START - Open tab: SHORTCUTS]
+        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+    [END - Open tab: SHORTCUTS]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    [START - Open context menu: Rock classics]
+        Tap: widget with text "Rock classics", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Rock classics]
+    [START - Rename shortcuts]
+        [START - Open tab: SHORTCUTS]
+            Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+        [END - Open tab: SHORTCUTS]
+        Ensure item in list: Onkyo playlist
+        [START - Open context menu: Onkyo playlist]
+            Tap: widget with text "Onkyo playlist", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: Onkyo playlist]
+        Setting text: "Deezer Playlist", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Ensure item in list: Favourite tracks
+        [START - Open context menu: Favourite tracks]
+            Tap: widget with text "Favourite tracks", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: Favourite tracks]
+        Setting text: "Deezer Favourites", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Ensure item in list: Rock classics
+        [START - Open context menu: Rock classics]
+            Tap: widget with text "Rock classics", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: Rock classics]
+        Setting text: "Deezer Classic Rock", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+    [END - Rename shortcuts]
+    [START - Open tab: SHORTCUTS]
+        skipped since already open
+        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+    [END - Open tab: SHORTCUTS]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, TuneIn Radio, Favorites]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "TuneIn Radio", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Favorites", delay = 0
+    [END - Navigate to media]
+    [START - Open context menu: Absolute Classic Hits (Classic Hits)]
+        Tap: widget with text "Absolute Classic Hits (Classic Hits)", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Absolute Classic Hits (Classic Hits)]
+    [START - Open tab: SHORTCUTS]
+        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+    [END - Open tab: SHORTCUTS]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Local Music]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Local Music", delay = 0
+        Ensure item in list: Final item
+    [END - Navigate to media]
+    Tap: widget with type "ListTile" that are ancestors of widget with text "Denon AVR"
+    [START - Navigate to media]
+        Path: [Genres]
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Genres", delay = 0
+    [END - Navigate to media]
+    [START - Open context menu: Disco]
+        Tap: widget with text "Disco", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Disco]
+    Ensure item in list: Rock
+    [START - Open context menu: Power Metall]
+        Tap: widget with text "Power Metall", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Power Metall]
+    [START - Open context menu: Rock]
+        Tap: widget with text "Rock", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Rock]
+    Ensure item in list: Русский рок
+    [START - Open context menu: Русский рок]
+        Tap: widget with text "Русский рок", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Русский рок]
+    [START - Open tab: SHORTCUTS]
+        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+    [END - Open tab: SHORTCUTS]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Favorite]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Favorite", delay = 0
+    [END - Navigate to media]
+    [START - Open context menu: Flow]
+        Tap: widget with text "Flow", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Flow]
+    [START - Open context menu: Hard Rock]
+        Tap: widget with text "Hard Rock", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Hard Rock]
+    [START - Open context menu: PureRock.US (Metal)]
+        Tap: widget with text "PureRock.US (Metal)", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: PureRock.US (Metal)]
+    [START - Open tab: SHORTCUTS]
+        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+    [END - Open tab: SHORTCUTS]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: widget with text "TUNER"
+    Ensure item in list: List top
+    Tap: widget with text "DAB"
+    [START - Open context menu: 17 - BOB!]
+        Tap: widget with text "17 - BOB!", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: 17 - BOB!]
+    Tap: widget with text "FM"
+    [START - Open tab: SHORTCUTS]
+        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+    [END - Open tab: SHORTCUTS]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    [START - Open context menu: 2 - 89.80 MHz]
+        Tap: widget with text "2 - 89.80 MHz", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: 2 - 89.80 MHz]
+    [START - Open context menu: 5 - 93.80 MHz]
+        Tap: widget with text "5 - 93.80 MHz", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: 5 - 93.80 MHz]
+    [START - Rename shortcuts]
+        [START - Open tab: SHORTCUTS]
+            Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+        [END - Open tab: SHORTCUTS]
+        Ensure item in list: 5 - 93.80 MHz
+        Ensure item in list: 17 - BOB!
+        [START - Open context menu: 17 - BOB!]
+            Tap: widget with text "17 - BOB!", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: 17 - BOB!]
+        Setting text: "BOB! on DAB", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+    [END - Rename shortcuts]
+    [START - Rename shortcuts]
+        [START - Open tab: SHORTCUTS]
+            skipped since already open
+            Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+        [END - Open tab: SHORTCUTS]
+        Ensure item in list: 2 - 89.80 MHz
+        [START - Open context menu: 2 - 89.80 MHz]
+            Tap: widget with text "2 - 89.80 MHz", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: 2 - 89.80 MHz]
+        Setting text: "ENERGY on FM", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+    [END - Rename shortcuts]
+    [START - Open context menu: 5 - 93.80 MHz]
+        Tap: widget with text "5 - 93.80 MHz", long press
+        Tap: widget with text "Delete"
+    [END - Open context menu: 5 - 93.80 MHz]
+    Drag item: BOB! on DAB -> drag Offset(0.0, 300.0)
+    Tap: widget with text "Deezer Classic Rock", delay = 5
+    Result: PASSED in 239 seconds
+[END - Building Favourites for Denon AVR]
+[START - Initial Setup of Onkyo Box]
+    [START - Save connection: My Onkyo Box/192.168.1.81]
+        [START - Open driver menu: Connect]
+            Open application drawer
+            Tap: widget with text "Connect"
+        [END - Open driver menu: Connect]
+        Setting text: "192.168.1.81", number of fields = 3, field index = 0
+        Tap: widget with widget matching predicate (ignoring all but index 0)
+        Tap: widget with text "Save connection"
+        Setting text: "My Onkyo Box", number of fields = 3, field index = 2
+        Tap: widget with text "OK", delay = 5
+    [END - Save connection: My Onkyo Box/192.168.1.81]
+    Tap: widget with widget matching predicate
+    [START - Change services]
+        [START - Open settings: Network services]
+            [START - Open driver menu: Settings]
+                Open application drawer
+                Tap: widget with text "Settings"
+            [END - Open driver menu: Settings]
+            Ensure item in list: Network services
+            Tap: widget with text "Network services"
+        [END - Open settings: Network services]
+        Drag item: Deezer -> drag Offset(0.0, -600.0)
+        Drag item: Music Server (DLNA) -> drag Offset(0.0, -600.0)
+        Change checkbox: Spotify, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'0A'>]), delay = 0
+        Drag item: Spotify -> drag Offset(0.0, 600.0)
+        Change checkbox: Tidal, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'1B'>]), delay = 0
+        Drag item: Tidal -> drag Offset(0.0, 600.0)
+        Change checkbox: Amazon Music, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'1C'>]), delay = 0
+        Drag item: Amazon Music -> drag Offset(0.0, 600.0)
+        Open previous screen
+        Open previous screen
+    [END - Change services]
+    [START - Change listening modes]
+        [START - Open settings: Listening modes]
+            [START - Open driver menu: Settings]
+                Open application drawer
+                Tap: widget with text "Settings"
+            [END - Open driver menu: Settings]
+            Ensure item in list: Listening modes
+            Tap: widget with text "Listening modes"
+        [END - Open settings: Listening modes]
+        Change checkbox: Mono, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'0F'>]), delay = 0
+        Change checkbox: Stereo, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'00'>]), delay = 0
+        Change checkbox: Direct, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'01'>]), delay = 0
+        Change checkbox: Unplugged, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'09'>]), delay = 0
+        Change checkbox: Orchestra, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'08'>]), delay = 0
+        Change checkbox: Studio-Mix, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'0A'>]), delay = 0
+        Change checkbox: Pure Audio, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'11'>]), delay = 0
+        Change checkbox: Full Mono, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'13'>]), delay = 0
+        Change checkbox: All Ch Stereo, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'0C'>]), delay = 0
+        Change checkbox: TV Logic, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'0B'>]), delay = 0
+        Change checkbox: Theater-Dimensional, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'0D'>]), delay = 0
+        Change checkbox: Dolby Digital, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'40'>]), delay = 0
+        Change checkbox: Dolby Surround, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'80'>]), delay = 0
+        Change checkbox: Dolby THX Cinema, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'84'>]), delay = 0
+        Change checkbox: Dolby THX Music, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'8B'>]), delay = 0
+        Change checkbox: Dolby THX Games, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'89'>]), delay = 0
+        Change checkbox: DTS Neural:X, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'82'>]), delay = 0
+        Change checkbox: DTS Virtual:X, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'17'>]), delay = 0
+        Change checkbox: Game-RPG, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'03'>]), delay = 0
+        Change checkbox: Game-Action, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'05'>]), delay = 0
+        Change checkbox: Game-Rock, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'06'>]), delay = 0
+        Change checkbox: Game-Sports, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'0E'>]), delay = 0
+        Change checkbox: Auto Surround, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'FF'>]), delay = 0
+        Open previous screen
+        Open previous screen
+    [END - Change listening modes]
+    [START - Set maximum volume]
+        [START - Open tab: LISTEN]
+            Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+        [END - Open tab: LISTEN]
+        Tap: widget with widget matching predicate
+        Tap: widget with widget matching predicate
+        [START - Test slider: Main:]
+            Move slider: min = 1.0, max = 35.0, value = 35.0
+            Move slider: min = 1.0, max = 35.0, value = 23.0
+            Move slider: min = 1.0, max = 35.0, value = 11.0
+            Move slider: min = 1.0, max = 35.0, value = 1.0
+            Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+            Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        [END - Test slider: Main:]
+        Tap: widget with text "OK"
+    [END - Set maximum volume]
+    Result: PASSED in 93 seconds
+[END - Initial Setup of Onkyo Box]
+[START - Initial Setup of Onkyo Player]
+    [START - Save connection: My Onkyo Player/192.168.1.80]
+        [START - Open driver menu: Connect]
+            Open application drawer
+            Tap: widget with text "Connect"
+        [END - Open driver menu: Connect]
+        Setting text: "192.168.1.80", number of fields = 3, field index = 0
+        Tap: widget with widget matching predicate (ignoring all but index 0)
+        Tap: widget with text "Save connection"
+        Setting text: "My Onkyo Player", number of fields = 3, field index = 2
+        Tap: widget with text "OK", delay = 5
+    [END - Save connection: My Onkyo Player/192.168.1.80]
+    [START - Change inputs]
+        [START - Open settings: Input selectors]
+            [START - Open driver menu: Settings]
+                Open application drawer
+                Tap: widget with text "Settings"
+            [END - Open driver menu: Settings]
+            Ensure item in list: Input selectors
+            Tap: widget with text "Input selectors"
+        [END - Open settings: Input selectors]
+        [START - Open context menu: USB(R)]
+            Tap: widget with text "USB(R)", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: USB(R)]
+        Setting text: "USB Disk", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Change checkbox: USB(F), true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'29'>]), delay = 0
+        Drag item: USB(F) -> drag Offset(0.0, 600.0)
+        Open previous screen
+        Open previous screen
+    [END - Change inputs]
+    [START - Change services]
+        [START - Open settings: Network services]
+            [START - Open driver menu: Settings]
+                Open application drawer
+                Tap: widget with text "Settings"
+            [END - Open driver menu: Settings]
+            Ensure item in list: Network services
+            Tap: widget with text "Network services"
+        [END - Open settings: Network services]
+        Drag item: Tidal -> drag Offset(0.0, -600.0)
+        Drag item: TuneIn Radio -> drag Offset(0.0, -600.0)
+        Drag item: Deezer -> drag Offset(0.0, -600.0)
+        Drag item: Music Server (DLNA) -> drag Offset(0.0, -600.0)
+        Change checkbox: Spotify, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'0A'>]), delay = 0
+        Drag item: Spotify -> drag Offset(0.0, 600.0)
+        Change checkbox: Amazon Music, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'1C'>]), delay = 0
+        Drag item: Amazon Music -> drag Offset(0.0, 600.0)
+        Open previous screen
+        Open previous screen
+    [END - Change services]
+    [START - Change listening modes]
+        [START - Open settings: Listening modes]
+            [START - Open driver menu: Settings]
+                Open application drawer
+                Tap: widget with text "Settings"
+            [END - Open driver menu: Settings]
+            Ensure item in list: Listening modes
+            Tap: widget with text "Listening modes"
+        [END - Open settings: Listening modes]
+        Change checkbox: Mono, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'0F'>]), delay = 0
+        Change checkbox: Stereo, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'00'>]), delay = 0
+        Change checkbox: Direct, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'01'>]), delay = 0
+        Change checkbox: Unplugged, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'09'>]), delay = 0
+        Change checkbox: Orchestra, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'08'>]), delay = 0
+        Change checkbox: Studio-Mix, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'0A'>]), delay = 0
+        Change checkbox: Pure Audio, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'11'>]), delay = 0
+        Change checkbox: Full Mono, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'13'>]), delay = 0
+        Change checkbox: All Ch Stereo, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'0C'>]), delay = 0
+        Change checkbox: TV Logic, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'0B'>]), delay = 0
+        Change checkbox: Theater-Dimensional, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'0D'>]), delay = 0
+        Change checkbox: Dolby Digital, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'40'>]), delay = 0
+        Change checkbox: Dolby Surround, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'80'>]), delay = 0
+        Change checkbox: Dolby THX Cinema, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'84'>]), delay = 0
+        Change checkbox: Dolby THX Music, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'8B'>]), delay = 0
+        Change checkbox: Dolby THX Games, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'89'>]), delay = 0
+        Change checkbox: DTS Neural:X, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'82'>]), delay = 0
+        Change checkbox: DTS Virtual:X, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'17'>]), delay = 0
+        Change checkbox: Game-RPG, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'03'>]), delay = 0
+        Change checkbox: Game-Action, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'05'>]), delay = 0
+        Change checkbox: Game-Rock, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'06'>]), delay = 0
+        Change checkbox: Game-Sports, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'0E'>]), delay = 0
+        Change checkbox: Auto Surround, true -> false
+        Tap: widget with type "Checkbox" descending from widget with the given widget (ReorderableItem-[<'FF'>]), delay = 0
+        Open previous screen
+        Open previous screen
+    [END - Change listening modes]
+    Result: PASSED in 90 seconds
+[END - Initial Setup of Onkyo Player]
+[START - Building Favourites for Onkyo Player]
+    [START - Open tab: SHORTCUTS]
+        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+    [END - Open tab: SHORTCUTS]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: widget with text "NET", delay = 5
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Music Server (DLNA), Kontron DLNA Server, Music]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Music Server (DLNA)", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Kontron DLNA Server", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Music", delay = 0
+    [END - Navigate to media]
+    [START - Open context menu: Artist]
+        Tap: widget with text "Artist", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Artist]
+    [START - Navigate to media]
+        Path: [Genre, Rock<S>Rock Opera, Franz Ferdinand<S>Geordie]
+        Ensure item in list: Genre
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Genre", delay = 0
+        Split: [Rock, Rock Opera]
+        Ensure item in list: Rock Opera
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Rock", delay = 0
+        Split: [Franz Ferdinand, Geordie]
+        Ensure item in list: Geordie
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Franz Ferdinand", delay = 0
+        Ensure item in list: Final item
+    [END - Navigate to media]
+    Tap: widget with widget matching predicate
+    Tap: widget with widget matching predicate
+    Tap: widget with widget matching predicate
+    [START - Open context menu: Always Ascending]
+        Tap: widget with text "Always Ascending", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Always Ascending]
+    [START - Rename shortcuts]
+        [START - Open tab: SHORTCUTS]
+            Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+        [END - Open tab: SHORTCUTS]
+        Ensure item in list: Artist
+        [START - Open context menu: Artist]
+            Tap: widget with text "Artist", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: Artist]
+        Setting text: "DLNA Artists", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Ensure item in list: Always Ascending
+        [START - Open context menu: Always Ascending]
+            Tap: widget with text "Always Ascending", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: Always Ascending]
+        Setting text: "Franz Ferdinand on DLNA", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+    [END - Rename shortcuts]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: widget with text "NET", delay = 5
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Deezer]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Deezer", delay = 0
+    [END - Navigate to media]
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Deezer, My Music]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Deezer", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "My Music", delay = 0
+    [END - Navigate to media]
+    Tap: widget with text "My Music | items: 6"
+    [START - Open context menu: Flow]
+        Tap: widget with text "Flow", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Flow]
+    [START - Navigate to media]
+        Path: [My Music, Favourite tracks]
+        Tap: widget with type "ListTile" that are ancestors of widget with text "My Music", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Favourite tracks", delay = 0
+        Ensure item in list: Final item
+    [END - Navigate to media]
+    [START - Open context menu: The Dancer]
+        Tap: widget with text "The Dancer", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: The Dancer]
+    [START - Navigate to media]
+        Path: [Return, My Playlists, Onkyo playlist]
+        Ensure item in list: Return
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Return", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "My Playlists", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Onkyo playlist", delay = 0
+        Ensure item in list: Final item
+    [END - Navigate to media]
+    [START - Open context menu: Personal Jesus / Depeche Mode]
+        Tap: widget with text "Personal Jesus / Depeche Mode", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Personal Jesus / Depeche Mode]
+    [START - Navigate to media]
+        Path: [Return, Return, My Albums]
+        Ensure item in list: Return
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Return", delay = 0
+        Ensure item in list: Return
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Return", delay = 0
+        Ensure item in list: My Albums
+        Tap: widget with type "ListTile" that are ancestors of widget with text "My Albums", delay = 0
+    [END - Navigate to media]
+    Ensure item in list: Владимир Высоцкий и ансамбль "Мелодия" / Vladimir Vysotsky
+    Tap: widget with text "Владимир Высоцкий и ансамбль "Мелодия" / Vladimir Vysotsky"
+    [START - Open context menu: Цыганский романс "Кони привередливые"]
+        Tap: widget with text "Цыганский романс "Кони привередливые"", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Цыганский романс "Кони привередливые"]
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Deezer, Mixes, Rock<S>Soul & Funk]
+        Tap: widget with widget matching predicate
+        Ensure item in list: Deezer
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Deezer", delay = 0
+        Ensure item in list: Mixes
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Mixes", delay = 0
+        Split: [Rock, Soul & Funk]
+        Ensure item in list: Soul & Funk
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Rock", delay = 0
+    [END - Navigate to media]
+    Ensure item in list: Rock & Roll
+    [START - Open context menu: Rock & Roll]
+        Tap: widget with text "Rock & Roll", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Rock & Roll]
+    [START - Rename shortcuts]
+        [START - Open tab: SHORTCUTS]
+            Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+        [END - Open tab: SHORTCUTS]
+        Ensure item in list: Flow
+        [START - Open context menu: Flow]
+            Tap: widget with text "Flow", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: Flow]
+        Setting text: "Deezer Flow", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Ensure item in list: The Dancer
+        [START - Open context menu: The Dancer]
+            Tap: widget with text "The Dancer", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: The Dancer]
+        Setting text: "Deezer Favourites", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Ensure item in list: Personal Jesus / Depeche Mode
+        [START - Open context menu: Personal Jesus / Depeche Mode]
+            Tap: widget with text "Personal Jesus / Depeche Mode", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: Personal Jesus / Depeche Mode]
+        Setting text: "Deezer Playlist", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Ensure item in list: Цыганский романс "Кони привередливые"
+        [START - Open context menu: Цыганский романс "Кони привередливые"]
+            Tap: widget with text "Цыганский романс "Кони привередливые"", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: Цыганский романс "Кони привередливые"]
+        Setting text: "В.Высоцкий", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Ensure item in list: Rock & Roll
+        [START - Open context menu: Rock & Roll]
+            Tap: widget with text "Rock & Roll", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: Rock & Roll]
+        Setting text: "Deezer Rock & Roll", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+    [END - Rename shortcuts]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: widget with text "NET", delay = 5
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, TuneIn Radio, My Presets]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "TuneIn Radio", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "My Presets", delay = 0
+    [END - Navigate to media]
+    [START - Open context menu: Absolute Classic Hits (Classic Hits)]
+        Tap: widget with text "Absolute Classic Hits (Classic Hits)", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Absolute Classic Hits (Classic Hits)]
+    [START - Open context menu: PureRock.US (Metal)]
+        Tap: widget with text "PureRock.US (Metal)", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: PureRock.US (Metal)]
+    [START - Open tab: MEDIA]
+        skipped since already open
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: widget with text "USB Disk", delay = 5
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, onkyo_music]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "onkyo_music", delay = 0
+    [END - Navigate to media]
+    [START - Open context menu: Disco]
+        Tap: widget with text "Disco", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Disco]
+    Ensure item in list: Rock
+    [START - Open context menu: Power Metall]
+        Tap: widget with text "Power Metall", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Power Metall]
+    [START - Open context menu: Rock]
+        Tap: widget with text "Rock", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Rock]
+    Ensure item in list: Эстрада
+    [START - Open context menu: Русский рок]
+        Tap: widget with text "Русский рок", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Русский рок]
+    [START - Open tab: MEDIA]
+        skipped since already open
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: widget with text "DAB"
+    [START - Open context menu: Playback mode]
+        Tap: widget with text "Playback mode", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: Playback mode]
+    Tap: widget with text "FM"
+    [START - Open context menu: 2 - EnrgyBRE - 89.80 MHz]
+        Tap: widget with text "2 - EnrgyBRE - 89.80 MHz", long press
+        Tap: widget with text "Create shortcut"
+    [END - Open context menu: 2 - EnrgyBRE - 89.80 MHz]
+    [START - Rename shortcuts]
+        [START - Open tab: SHORTCUTS]
+            Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+        [END - Open tab: SHORTCUTS]
+        Ensure item in list: Playback mode
+        [START - Open context menu: Playback mode]
+            Tap: widget with text "Playback mode", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: Playback mode]
+        Setting text: "DAB", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Ensure item in list: 2 - EnrgyBRE - 89.80 MHz
+        [START - Open context menu: 2 - EnrgyBRE - 89.80 MHz]
+            Tap: widget with text "2 - EnrgyBRE - 89.80 MHz", long press
+            Tap: widget with text "Edit"
+        [END - Open context menu: 2 - EnrgyBRE - 89.80 MHz]
+        Setting text: "ENERGY", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+    [END - Rename shortcuts]
+    Tap: widget with text "Franz Ferdinand on DLNA"
+    Waiting "Always Ascending" is playing...
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    Result: PASSED in 251 seconds
+[END - Building Favourites for Onkyo Player]
+[START - Set Onkyo RI devices]
+    Result: PASSED in 0 seconds
+[END - Set Onkyo RI devices]
+[START - Summary]
+    Executed 10 procedures
+    Total duration: 14 minutes
+    PASSED: 10
+    FAILED: []
+[END - Summary]

@@ -44,7 +44,7 @@ class OnpcTestLog {
     String info = "";
     _stack.forEach((e) => info += "    ");
     info += text;
-    Logging.info(this, info);
+    Logging.info(OnpcTestLog, info);
     _testLog.add(info);
     if (_fName != null) {
       _fName!.writeAsStringSync(info + Platform.lineTerminator, mode: FileMode.append);

@@ -1,6 +1,6 @@
 /*
  * Enhanced Music Controller
- * Copyright (C) 2019-2025 by Mikhail Kulesh
+ * Copyright (C) 2019-2026 by Mikhail Kulesh
  *
  * This program is free software: you can redistribute it and/or modify it under the terms of the GNU
  * General Public License as published by the Free Software Foundation, either version 3 of the License,
@@ -24,6 +24,8 @@ import 'package:onpc/utils/Platform.dart';
 import 'onpc_test_utils.dart';
 
 class OnpcAppSetup {
+  static final String _DLNA_SERVER = "Kontron DLNA Server";
+  
   static Future<void> initialSearch(OnpcTestUtils tu) async {
     // Device search is opened automatically
     try {
@@ -54,7 +56,9 @@ class OnpcAppSetup {
   static Future<void> changeAppSettings(final OnpcTestUtils tu) async {
     await tu.openDrawerMenu("Settings", ensureAfter: () => find.text("Theme"));
     try {
-      await tu.changeParameter("Text and buttons size", "Small");
+      if (Platform.isDesktop) {
+        await tu.changeParameter("Text and buttons size", "Small");
+      }
       await tu.changeParameter("Theme", "Light (Purple and Green)");
       await tu.changeParameter("App language", "English");
 
@@ -167,7 +171,7 @@ class OnpcAppSetup {
     if (dlna) {
       await tu.openTab("MEDIA");
       final Pair<String, String> ARTISTS = Pair<String, String>("Artist", "Artists on DLNA");
-      await tu.navigateToMedia([OnpcTestUtils.TOP_LAYER, "Local Music", "Kontron DLNA Server", "Music"],
+      await tu.navigateToMedia([OnpcTestUtils.TOP_LAYER, "Local Music", _DLNA_SERVER, "Music"],
           ensureVisible: true);
       await tu.contextMenu(ARTISTS.item1, "Create shortcut", waitFor: true);
 
@@ -185,7 +189,7 @@ class OnpcAppSetup {
 
       final Pair<String, String> MUSE = Pair<String, String>("- All Albums -", "Muse on DLNA");
       await tu.navigateToMedia(
-          [OnpcTestUtils.TOP_LAYER, "Local Music", "Kontron DLNA Server", "Music", "Artist", "Muse<S>Mylene Farmer"],
+          [OnpcTestUtils.TOP_LAYER, "Local Music", _DLNA_SERVER, "Music", "Artist", "Muse<S>Mylene Farmer"],
           ensureVisible: true);
       await tu.contextMenu(MUSE.item1, "Create shortcut", waitFor: true);
 
@@ -202,7 +206,7 @@ class OnpcAppSetup {
     }
 
     if (deezer) {
-      await tu.openTab("MEDIA");
+      await tu.reopenTabs("SHORTCUTS", "MEDIA");
       final Pair<String, String> PLAYLIST = Pair<String, String>("Onkyo playlist", "Deezer Playlist");
       final Pair<String, String> FAVOURITES = Pair<String, String>("Favourite tracks", "Deezer Favourites");
       final Pair<String, String> ROCK_STATION = Pair<String, String>("Rock classics", "Deezer Classic Rock");
@@ -211,6 +215,7 @@ class OnpcAppSetup {
       await tu.contextMenu(FAVOURITES.item1, "Create shortcut", waitFor: true);
       await tu.navigateToMedia([tu.getReturnString(), "Radio Channels", "Rock<S>Soul & Funk"],
           ensureVisible: true, ensureAfter: () => find.text(ROCK_STATION.item1));
+      await tu.reopenTabs("SHORTCUTS", "MEDIA");
       await tu.contextMenu(ROCK_STATION.item1, "Create shortcut", waitFor: true);
       await tu.renameShortcuts([
         PLAYLIST,
@@ -224,15 +229,16 @@ class OnpcAppSetup {
     }
 
     if (tuneIn) {
-      await tu.openTab("MEDIA");
+      await tu.reopenTabs("SHORTCUTS", "MEDIA");
       await tu.navigateToMedia([OnpcTestUtils.TOP_LAYER, "TuneIn Radio", "Favorites"]);
       await tu.contextMenu("Absolute Classic Hits (Classic Hits)", "Create shortcut", waitFor: true);
     }
 
     if (usbMusic) {
+      await tu.reopenTabs("SHORTCUTS", "MEDIA");
       final String DENON_AVR = "Denon AVR";
-      await tu.openTab("MEDIA");
-      await tu.navigateToMedia([OnpcTestUtils.TOP_LAYER, "Local Music"]);
+      await tu.navigateToMedia([OnpcTestUtils.TOP_LAYER, "Local Music"], ensureAfter: () => find.text(DENON_AVR));
+      expect(find.widgetWithText(ListTile, DENON_AVR), findsOneWidget);
       await tu.findAndTap(() => find.widgetWithText(ListTile, DENON_AVR));
       await tu.navigateToMedia(["Genres"]);
       await tu.contextMenu("Disco", "Create shortcut", waitFor: true);
@@ -246,7 +252,7 @@ class OnpcAppSetup {
     }
 
     if (favorite) {
-      await tu.openTab("MEDIA");
+      await tu.reopenTabs("SHORTCUTS", "MEDIA");
       await tu.navigateToMedia([OnpcTestUtils.TOP_LAYER, "Favorite"]);
       await tu.contextMenu("Flow", "Create shortcut");
       await tu.contextMenu("Hard Rock", "Create shortcut");
@@ -254,23 +260,23 @@ class OnpcAppSetup {
     }
 
     if (radio) {
+      await tu.reopenTabs("SHORTCUTS", "MEDIA");
       final Pair<String, String> DAB = Pair<String, String>("17 - BOB!", "BOB! on DAB");
       final Pair<String, String> FM1 = Pair<String, String>("2 - 89.80 MHz", "ENERGY on FM");
       final Pair<String, String> FM2 = Pair<String, String>("5 - 93.80 MHz", "");
-      await tu.openTab("MEDIA");
-      await tu.findAndTap(() => find.text("TUNER"));
+      await tu.findAndTap(() => find.text("TUNER"), ensureAfter: () => find.textContaining("TUNER | items"));
       await tu.ensureVisibleInList(
           "List top", find.byType(ListView), () => find.text("DAB"), OnpcTestUtils.LIST_DRAG_OFFSET_UP);
       await tu.findAndTap(() => find.text("DAB"));
       await tu.contextMenu(DAB.item1, "Create shortcut", waitFor: true);
       await tu.findAndTap(() => find.text("FM"));
+      await tu.reopenTabs("SHORTCUTS", "MEDIA");
       await tu.contextMenu(FM1.item1, "Create shortcut", waitFor: true);
       await tu.contextMenu(FM2.item1, "Create shortcut", waitFor: true);
       await tu.renameShortcuts([DAB], [], true, ensureItem: FM2.item1);
-      await tu.dragReorderableItem(DAB.item2, OnpcTestUtils.LIST_DRAG_OFFSET_UP, dragIndex: 2);
       await tu.renameShortcuts([FM1], [], true);
-      await tu.dragReorderableItem(FM1.item2, OnpcTestUtils.LIST_DRAG_OFFSET_UP, dragIndex: 2);
       await tu.contextMenu(FM2.item1, "Delete", waitFor: true);
+      await tu.dragReorderableItem(DAB.item2, OnpcTestUtils.LIST_DRAG_OFFSET_UP, dragIndex: 2);
     }
 
     await tu.findAndTap(() => find.text("Deezer Classic Rock"), delay: OnpcTestUtils.NORMAL_DELAY);
@@ -384,7 +390,7 @@ class OnpcAppSetup {
       // DLNA Artists
       final Pair<String, String> ARTISTS = Pair<String, String>("Artist", "DLNA Artists");
       await tu.findAndTap(() => find.text("NET"), delay: OnpcTestUtils.NORMAL_DELAY);
-      await tu.navigateToMedia([OnpcTestUtils.TOP_LAYER, "Music Server (DLNA)", "Kontron DLNA Server", "Music"]);
+      await tu.navigateToMedia([OnpcTestUtils.TOP_LAYER, "Music Server (DLNA)", _DLNA_SERVER, "Music"]);
       await tu.contextMenu(ARTISTS.item1, "Create shortcut",
           waitFor: true, ensureAfter: () => find.text(Strings.favorite_shortcut_added));
 
@@ -505,7 +511,10 @@ class OnpcAppSetup {
       await tu.renameShortcuts([DAB, FM], [], false);
     }
 
-    await tu.findAndTap(() => find.text(F_FER.item2), delay: OnpcTestUtils.NORMAL_DELAY);
+    await tu.scrollListToTop(find.byType(ReorderableListView));
+    await tu.findAndTap(() => find.text(F_FER.item2));
+    await tu.waitMediaItemPlaying(F_FER.item1);
+    await tu.openTab("LISTEN", ensureAfter: () => find.text(F_FER.item1));
   }
 
   static Future<void> addOnkyoRiDevices(OnpcTestUtils tu) async {

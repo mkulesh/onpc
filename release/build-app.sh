@@ -5,7 +5,7 @@
 # Automates the build process for the Music Control app across all platforms.
 #
 # Usage:
-#   ./build-app.sh mode [flags]
+#   ./build-app.sh [mode] [flags]
 #
 # Modes:
 #   --android           Build for Android locally.
@@ -16,6 +16,7 @@
 #   --windows           Build for Windows locally.
 #   --windows-remote    Build for Windows on a remote host.
 #   --all               Build for all platforms.
+#   (default)           Build for the host platform (macOS, Linux, or Windows).
 #
 # Flags:
 #   --install           Install the application to the connected device or local machine.
@@ -66,7 +67,7 @@ set -e
 ONPC_RELEASE_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 
 # Common parameters
-USAGE="Usage: $0 <mode> [flags]\nTry '$0 --help' for more information."
+USAGE="Usage: $0 [mode] [flags]\nTry '$0 --help' for more information."
 REMOTE_HOST_LINUX="pm-dev-fedora"
 REMOTE_HOST_WINDOWS="pm-dev-windows"
 
@@ -494,15 +495,39 @@ EOF
     move-remote-bundle $REMOTE_HOST_WINDOWS "$REMOTE_HOME_FWD/release/$ONPC_APP_NAME"
 }
 
+# Get current host platform mode
+get-host-platform() {
+    if [[ "$(uname)" == "Darwin" ]]; then
+        echo "--macos"
+    elif [[ "$(uname)" == "Linux" ]]; then
+        echo "--linux"
+    elif [[ "$(uname)" == MINGW64* ]]; then
+        echo "--windows"
+    else
+        echo "❌ Error: Unsupported operating system $(uname)" >&2
+        exit 1
+    fi
+}
+
 # Main function to parse arguments and call appropriate build function
 main() {
     if [ $# -eq 0 ]; then
-        echo -e "$USAGE"
-        exit 1
+        MODE=$(get-host-platform)
+    else
+        case "$1" in
+            --android|--ios|--linux|--linux-remote|--macos|--windows|--windows-remote|--all|--help)
+                MODE="$1"
+                shift
+                ;;
+            --install|--store)
+                MODE=$(get-host-platform)
+                ;;
+            *)
+                MODE="$1"
+                shift
+                ;;
+        esac
     fi
-
-    MODE="$1"
-    shift # Remove the mode from arguments
 
     case "$MODE" in
         --android)

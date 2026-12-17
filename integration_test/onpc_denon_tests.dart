@@ -344,8 +344,7 @@ class OnpcDenonTests {
     final String artist = "Muse";
     await tu.navigateToMedia([OnpcTestUtils.TOP_LAYER, "Deezer"]);
     await tu.openSearchDialog(0, artist, ensureTarget: false);
-    await tu.openTab("LISTEN"); // A workaroung for blocked medialist_filter
-    await tu.openTab("MEDIA");
+    await tu.reopenTabs("LISTEN", "MEDIA");
 
     // Filter artist
     await tu.findAndTap(() => find.byTooltip(Strings.medialist_filter));

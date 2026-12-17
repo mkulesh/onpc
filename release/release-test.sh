@@ -13,7 +13,7 @@ run_session() {
     echo "Starting test on $PLATFORM in directory $(pwd)"
     # Only remove configuration if 'setup' is requested or no args are present (defaulting to all)
     if [[ -z "$FLUTTER_ARGS" ]] || [[ "$FLUTTER_ARGS" == *"setup"* ]]; then
-        if [ -f "$CFG_FILE" ]; then
+        if [ -n "$CFG_FILE" ] && [ -f "$CFG_FILE" ]; then
             rm "$CFG_FILE"
             echo "Deleted configuration file: $CFG_FILE"
         fi
@@ -70,26 +70,87 @@ test_windows() {
     cp "$CFG_FILE_WINDOWS" "$CFG_FILE_SAVED"
 }
 
+test_ios() {
+    local FLUTTER_ARGS="$1"
+    local DEVICE="${CUSTOM_DEVICE:-ios}"
+    if [[ -z "$FLUTTER_ARGS" ]] || [[ "$FLUTTER_ARGS" == *"setup"* ]]; then
+        echo "Clearing iOS app configuration on simulator..."
+        xcrun simctl uninstall booted com.mkulesh.onpc 2>/dev/null || true
+    fi
+    echo "Starting test on iOS in directory $(pwd)"
+    if flutter test -d "$DEVICE" "integration_test/test_session.dart" "$FLUTTER_ARGS" > release-test-ios.tmp 2>&1; then
+        echo "✅ test_session.dart completed"
+    else
+        echo "❌ test_session.dart aborted"
+    fi
+    grep "OnpcTestLog" release-test-ios.tmp | sed 's/.*onpc: *#[0-9]* *OnpcTestLog: //' > release/release-test-ios.log
+}
+
+# Get current host platform mode
+get-host-platform() {
+    if [[ "$(uname)" == "Darwin" ]]; then
+        echo "macos"
+    elif [[ "$(uname)" == "Linux" ]]; then
+        echo "linux"
+    elif [[ "$(uname)" == MINGW64* ]]; then
+        echo "windows"
+    else
+        echo "❌ Error: Unsupported operating system $(uname)" >&2
+        exit 1
+    fi
+}
+
 main() {
     clear
     cd "${SCRIPT_DIR}"
     cd ..
 
-    # Parse arguments to determine test groups
     local SELECTED_GROUPS=""
-    for arg in "$@"; do
-        case $arg in
+    local TARGET_PLATFORM=""
+    CUSTOM_DEVICE=""
+
+    # Parse arguments
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
             --setup)
                 SELECTED_GROUPS="${SELECTED_GROUPS}setup,"
+                shift
                 ;;
             --onkyo)
                 SELECTED_GROUPS="${SELECTED_GROUPS}onkyo,"
+                shift
                 ;;
             --denon)
                 SELECTED_GROUPS="${SELECTED_GROUPS}denon,"
+                shift
+                ;;
+            --ios)
+                TARGET_PLATFORM="ios"
+                shift
+                ;;
+            --macos)
+                TARGET_PLATFORM="macos"
+                shift
+                ;;
+            --linux)
+                TARGET_PLATFORM="linux"
+                shift
+                ;;
+            --windows)
+                TARGET_PLATFORM="windows"
+                shift
+                ;;
+            -d|--device)
+                if [[ -n "$2" && "$2" != -* ]]; then
+                    CUSTOM_DEVICE="$2"
+                    shift 2
+                else
+                    echo "Error: Option $1 requires a device ID argument."
+                    exit 1
+                fi
                 ;;
             *)
-                echo "Error: Invalid argument '$arg'. Allowed values: --setup, --onkyo, --denon"
+                echo "Error: Invalid argument '$1'. Allowed values: --setup, --onkyo, --denon, --ios, --macos, --linux, --windows, -d|--device <id>"
                 exit 1
                 ;;
         esac
@@ -104,16 +165,29 @@ main() {
         echo "Running with groups: $SELECTED_GROUPS"
     fi
 
-    if [[ "$(uname)" == "Darwin" ]]; then
-        test_mac "$TEST_ARGS"
-    elif [[ "$(uname)" == "Linux" ]]; then
-        test_linux "$TEST_ARGS"
-    elif [[ "$(uname)" == MINGW64* ]]; then
-        test_windows "$TEST_ARGS"
-    else
-        echo "Error: Unsupported operating system $(uname)"
-        exit 1
+    # Default to host platform if no target platform specified
+    if [[ -z "$TARGET_PLATFORM" ]]; then
+        TARGET_PLATFORM=$(get-host-platform)
     fi
+
+    case "$TARGET_PLATFORM" in
+        macos)
+            test_mac "$TEST_ARGS"
+            ;;
+        linux)
+            test_linux "$TEST_ARGS"
+            ;;
+        windows)
+            test_windows "$TEST_ARGS"
+            ;;
+        ios)
+            test_ios "$TEST_ARGS"
+            ;;
+        *)
+            echo "Error: Unsupported target platform '$TARGET_PLATFORM'"
+            exit 1
+            ;;
+    esac
 }
 
 main "$@"

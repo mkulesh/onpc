@@ -27,6 +27,8 @@ dependencies:
   syncfusion_flutter_core: 29.1.38
 
 dev_dependencies:
+  integration_test:
+    sdk: flutter
   flutter_test:
     sdk: flutter
   lints: ^5.1.1
