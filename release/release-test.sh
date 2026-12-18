@@ -1,4 +1,27 @@
 #!/bin/bash
+#
+# Integration Test Runner Script
+# ------------------------------
+# Runs Flutter integration tests (integration_test/test_session.dart) on a target platform
+# (macOS, Linux, Windows, or iOS) with optional test group filtering and log output collection.
+#
+# Parameters and Flags:
+#   --setup              Include 'setup' test group
+#                        (clears app configuration or uninstalls iOS app before testing).
+#   --onkyo              Include 'onkyo' test group.
+#   --denon              Include 'denon' test group.
+#   --ios                Target platform iOS.
+#   --macos              Target platform macOS.
+#   --linux              Target platform Linux.
+#   --windows            Target platform Windows.
+#   -d, --device <id>    Specify custom target device ID (defaults to 'ios').
+#
+# iOS Device Information:
+#   List devices & IDs:  xcrun xctrace list devices
+#   Favorite Device IDs:
+#     - iPad (18.7.12):                     48c6c5fc5e9d64ed102d6f01dff41154255a86da
+#     - iPhone 18 Pro Simulator (27.2):     ECCFBAEB-FAB8-4F4E-8FD6-646BC1C7DD09
+#
 
 # Exit immediately if any command exits with a non-zero status
 set -e
@@ -83,7 +106,7 @@ test_ios() {
     else
         echo "❌ test_session.dart aborted"
     fi
-    grep "OnpcTestLog" release-test-ios.tmp | sed 's/.*onpc: *#[0-9]* *OnpcTestLog: //' > release/release-test-ios.log
+    grep "OnpcTestLog\|integration_test" release-test-ios.tmp | sed 's/.*onpc: *#[0-9]* *OnpcTestLog: //' > release/release-test-ios.log
 }
 
 # Get current host platform mode

@@ -1,4 +1,5 @@
-Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 2026-12-17 12:03:48.867844
+00:00 +0: loading /Users/family/work/android/solutions/onkyoControl/onpc-flutter/integration_test/test_session.dart
+Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 2026-12-18 11:10:54.188321
 [START - Initial Search]
     Tap: widget with text "192.168.1.80:60128"
     Result: PASSED in 4 seconds
@@ -196,7 +197,6 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [START - Set maximum volume]
         [START - Open tab: LISTEN]
             skipped since already open
-            Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
         [END - Open tab: LISTEN]
         Tap: widget with widget matching predicate
         Tap: widget with widget matching predicate
@@ -224,7 +224,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
             Tap: widget with text "Main"
         [END - Open driver menu: Main]
     [END - Rename zone[1] to To Onkyo]
-    Result: PASSED in 174 seconds
+    Result: PASSED in 157 seconds
 [END - Initial Setup of Denon AVR]
 [START - Building Favourites for Denon AVR]
     [START - Open tab: SHORTCUTS]
@@ -236,7 +236,6 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     Tap: widget with text "NET"
     [START - Open tab: MEDIA]
         skipped since already open
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
     [END - Open tab: MEDIA]
     [START - Navigate to media]
         Path: [_MEDIA_LIST_TOP_LAYER, Local Music, Kontron DLNA Server, Music]
@@ -320,7 +319,6 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [END - Rename shortcuts]
     [START - Open tab: SHORTCUTS]
         skipped since already open
-        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
     [END - Open tab: SHORTCUTS]
     [START - Open tab: MEDIA]
         Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
@@ -388,7 +386,6 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [END - Rename shortcuts]
     [START - Open tab: SHORTCUTS]
         skipped since already open
-        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
     [END - Open tab: SHORTCUTS]
     [START - Open tab: MEDIA]
         Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
@@ -505,7 +502,6 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [START - Rename shortcuts]
         [START - Open tab: SHORTCUTS]
             skipped since already open
-            Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
         [END - Open tab: SHORTCUTS]
         Ensure item in list: 2 - 89.80 MHz
         [START - Open context menu: 2 - 89.80 MHz]
@@ -521,7 +517,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [END - Open context menu: 5 - 93.80 MHz]
     Drag item: BOB! on DAB -> drag Offset(0.0, 300.0)
     Tap: widget with text "Deezer Classic Rock", delay = 5
-    Result: PASSED in 239 seconds
+    Result: PASSED in 235 seconds
 [END - Building Favourites for Denon AVR]
 [START - Initial Setup of Onkyo Box]
     [START - Save connection: My Onkyo Box/192.168.1.81]
@@ -535,7 +531,6 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Setting text: "My Onkyo Box", number of fields = 3, field index = 2
         Tap: widget with text "OK", delay = 5
     [END - Save connection: My Onkyo Box/192.168.1.81]
-    Tap: widget with widget matching predicate
     [START - Change services]
         [START - Open settings: Network services]
             [START - Open driver menu: Settings]
@@ -633,7 +628,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         [END - Test slider: Main:]
         Tap: widget with text "OK"
     [END - Set maximum volume]
-    Result: PASSED in 93 seconds
+    Result: PASSED in 95 seconds
 [END - Initial Setup of Onkyo Box]
 [START - Initial Setup of Onkyo Player]
     [START - Save connection: My Onkyo Player/192.168.1.80]
@@ -748,7 +743,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Open previous screen
         Open previous screen
     [END - Change listening modes]
-    Result: PASSED in 90 seconds
+    Result: PASSED in 93 seconds
 [END - Initial Setup of Onkyo Player]
 [START - Building Favourites for Onkyo Player]
     [START - Open tab: SHORTCUTS]
@@ -940,7 +935,6 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [END - Open context menu: PureRock.US (Metal)]
     [START - Open tab: MEDIA]
         skipped since already open
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
     [END - Open tab: MEDIA]
     Tap: widget with text "USB Disk", delay = 5
     [START - Navigate to media]
@@ -968,7 +962,6 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [END - Open context menu: Русский рок]
     [START - Open tab: MEDIA]
         skipped since already open
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
     [END - Open tab: MEDIA]
     Tap: widget with text "DAB"
     [START - Open context menu: Playback mode]
@@ -1009,9 +1002,251 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
 [START - Set Onkyo RI devices]
     Result: PASSED in 0 seconds
 [END - Set Onkyo RI devices]
+[START - Onkyo: Play from DLNA]
+    [START - Connect to: My Onkyo Player]
+    [END - Connect to: My Onkyo Player]
+    [START - Open tab: SHORTCUTS]
+        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+    [END - Open tab: SHORTCUTS]
+    Tap: widget with text "Franz Ferdinand on DLNA", delay = 5
+    Waiting "Always Ascending" is playing...
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    Result: PASSED in 13 seconds
+[END - Onkyo: Play from DLNA]
+[START - Onkyo: Play from USB]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: widget with text "USB Disk"
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, onkyo_music, Hard Rock, Accept]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "onkyo_music", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Hard Rock", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Accept", delay = 0
+    [END - Navigate to media]
+    [START - Open context menu: Metal Heart (1985)]
+        Tap: widget with text "Metal Heart (1985)", long press
+        Tap: widget with text "Replace and play"
+    [END - Open context menu: Metal Heart (1985)]
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, onkyo_music, Rock, Muse]
+        Tap: widget with widget matching predicate
+        Ensure item in list: onkyo_music
+        Tap: widget with type "ListTile" that are ancestors of widget with text "onkyo_music", delay = 0
+        Ensure item in list: Rock
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Rock", delay = 0
+        Ensure item in list: Muse
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Muse", delay = 0
+    [END - Navigate to media]
+    [START - Open context menu: Absolution (2003)]
+        Tap: widget with text "Absolution (2003)", long press
+        Tap: widget with text "Add"
+    [END - Open context menu: Absolution (2003)]
+    Tap: widget with text "NET"
+    Tap: widget with text "Play Queue"
+    Waiting "01-Metal Heart.flac" is playing...
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    Tap: widget with widget matching predicate, delay = 5
+    Tap: widget with widget matching predicate, delay = 5
+    Tap: widget with widget matching predicate, delay = 5
+    Tap: widget with widget matching predicate, delay = 5
+    Move slider: min = 0.0, max = 324.0, value = 39.0
+    Move slider: min = 0.0, max = 324.0, value = 161.0
+    Tap: widget with widget matching predicate
+    Tap: widget with widget matching predicate
+    Tap: widget with widget matching predicate
+    Tap: widget with widget matching predicate
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Ensure item in list: Muse
+    Tap: widget with text containing Fury
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    [START - Ensure Audio/Video info]
+        Tap: widget with widget matching predicate
+        Tap: widget with text "OK"
+    [END - Ensure Audio/Video info]
+    Result: PASSED in 73 seconds
+[END - Onkyo: Play from USB]
+[START - Onkyo: Play from Queue]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Ensure item in list: List top
+    Initial list: [[lib/assets/buttons/cmd_return.svg, Return], [lib/assets/buttons/media_item_music.svg, 01-Metal Heart.flac], [lib/assets/buttons/media_item_music.svg, 02-Midnight Mover.flac], [lib/assets/buttons/media_item_music.svg, 03-Up To The Limit.flac], [lib/assets/buttons/media_item_music.svg, 04-Wrong Is Right.flac], [lib/assets/buttons/media_item_music.svg, 05-Screaming For A Love-Bite.flac], [lib/assets/buttons/media_item_music.svg, 06-Too High To Get It Right.flac], [lib/assets/buttons/media_item_music.svg, 07-Dogs On Leads.flac], [lib/assets/buttons/media_item_music.svg, 08-Teach Us To Survive.flac], [lib/assets/buttons/media_item_music.svg, 09-Living For Tonite.flac], [lib/assets/buttons/media_item_music.svg, 10-Bound To Fail.flac]]
+    Tap: widget with text "01-Metal Heart.flac"
+    Waiting "01-Metal Heart.flac" is playing...
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Drag item: 06-Too High To Get It Right.flac -> drag Offset(0.0, -600.0)
+    [START - Open context menu: 03-Up To The Limit.flac]
+        Tap: widget with text "03-Up To The Limit.flac", long press
+        Tap: widget with text "Remove item"
+    [END - Open context menu: 03-Up To The Limit.flac]
+    [START - Open context menu: 07-Dogs On Leads.flac]
+        Tap: widget with text "07-Dogs On Leads.flac", long press
+        Tap: widget with text "Remove all"
+    [END - Open context menu: 07-Dogs On Leads.flac]
+    Tap: widget with text "Play Queue | items: 0"
+    Result: PASSED in 51 seconds
+[END - Onkyo: Play from Queue]
+[START - Onkyo: Play from Deezer]
+    [START - Play shortcut: В.Высоцкий]
+        [START - Open tab: SHORTCUTS]
+            Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+        [END - Open tab: SHORTCUTS]
+        Tap: widget with text "В.Высоцкий"
+        Waiting "Цыганский романс "Кони привередливые"" is playing...
+    [END - Play shortcut: В.Высоцкий]
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    [START - Play shortcut: Deezer Flow]
+        [START - Open tab: SHORTCUTS]
+            Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+        [END - Open tab: SHORTCUTS]
+        Tap: widget with text "Deezer Flow"
+        Waiting "Flow" is playing...
+    [END - Play shortcut: Deezer Flow]
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    Tap: widget with widget matching predicate
+    Tap: widget with text "Add to a playlist"
+    Tap: widget with text "Test Playlist"
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Deezer, My Music, My Playlists, Test Playlist]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Deezer", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "My Music", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "My Playlists", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Test Playlist", delay = 0
+        Ensure item in list: Final item
+    [END - Navigate to media]
+    Tap: 2 widgets with type "ListTile", index 1, delay = 5
+    Tap: 2 widgets with type "ListTile", index 1, long press
+    Tap: widget with text "Playback mode"
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: 2 widgets with type "ListTile", index 1, long press
+    Tap: widget with text "Track menu"
+    Tap: widget with type "ListTile" that are ancestors of widget with text "Remove from My Playlists"
+    Tap: widget with text "OK"
+    Result: PASSED in 68 seconds
+[END - Onkyo: Play from Deezer]
+[START - Onkyo: Play from DAB]
+    [START - Play shortcut: DAB]
+        [START - Open tab: SHORTCUTS]
+            Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+        [END - Open tab: SHORTCUTS]
+        Ensure item in list: DAB
+        Tap: widget with text "DAB"
+        Waiting "Playback mode" is playing...
+    [END - Play shortcut: DAB]
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    [START - Ensure Audio/Video info]
+        Tap: widget with widget matching predicate
+        Tap: widget with text "OK"
+    [END - Ensure Audio/Video info]
+    Tap: widget with widget matching predicate, delay = 10
+    Tap: widget with widget matching predicate, delay = 10
+    Tap: widget with widget matching predicate
+    Result: PASSED in 31 seconds
+[END - Onkyo: Play from DAB]
+[START - Onkyo: Change volume]
+    [START - Open tab: LISTEN]
+        skipped since already open
+    [END - Open tab: LISTEN]
+    Tap: 2 widgets with widget matching predicate, index 0, delay = 5
+    Tap: widget with widget matching predicate, delay = 5
+    Tap: widget with widget matching predicate, delay = 5
+    Result: PASSED in 15 seconds
+[END - Onkyo: Change volume]
+[START - Onkyo: Group/Ingroup]
+    [START - Open tab: LISTEN]
+        skipped since already open
+    [END - Open tab: LISTEN]
+    Tap: widget with widget matching predicate
+    Tap: widget with text "My Onkyo Box"
+    Tap: widget with text "OK"
+    Tap: widget with widget matching predicate
+    Tap: widget with widget matching predicate
+    Tap: widget with widget matching predicate
+    [START - Open tab: LISTEN]
+        skipped since already open
+    [END - Open tab: LISTEN]
+    Tap: widget with widget matching predicate
+    Tap: widget with text "My Onkyo Box"
+    Tap: widget with text "OK"
+    Result: PASSED in 32 seconds
+[END - Onkyo: Group/Ingroup]
+[START - Onkyo: Device settings]
+    [START - Open tab: DEVICE]
+        Tap: widget with type "Tab" that are ancestors of widget with text "DEVICE"
+    [END - Open tab: DEVICE]
+    [START - Change friendly name: New Player Name]
+        Setting text: "New Player Name", number of fields = 1, field index = 0
+        Tap: widget with widget matching predicate
+    [END - Change friendly name: New Player Name]
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    [START - Open tab: DEVICE]
+        Tap: widget with type "Tab" that are ancestors of widget with text "DEVICE"
+    [END - Open tab: DEVICE]
+    [START - Change friendly name: Onkyo Player]
+        Setting text: "Onkyo Player", number of fields = 1, field index = 0
+        Tap: widget with widget matching predicate
+    [END - Change friendly name: Onkyo Player]
+    [START - Open context menu: Bright]
+        Tap: widget with text "Bright", long press
+        Tap: widget with text "Edit"
+    [END - Open context menu: Bright]
+    Setting text: "Super-Bright", number of fields = 2, field index = 1
+    Tap: widget with text "OK"
+    [START - Open tab: RI]
+        Tap: widget with type "Tab" that are ancestors of widget with text "RI"
+    [END - Open tab: RI]
+    [START - Open tab: DEVICE]
+        Tap: widget with type "Tab" that are ancestors of widget with text "DEVICE"
+    [END - Open tab: DEVICE]
+    [START - Open context menu: Super-Bright]
+        Tap: widget with text "Super-Bright", long press
+        Tap: widget with text "Edit"
+    [END - Open context menu: Super-Bright]
+    Tap: widget with widget matching predicate
+    Tap: widget with text "OK"
+    Result: PASSED in 47 seconds
+[END - Onkyo: Device settings]
+[START - Onkyo: Device display]
+    [START - Open tab: RC]
+        Tap: widget with type "Tab" that are ancestors of widget with text "RC"
+    [END - Open tab: RC]
+    Result: PASSED in 4 seconds
+[END - Onkyo: Device display]
 [START - Summary]
-    Executed 10 procedures
-    Total duration: 14 minutes
-    PASSED: 10
+    Executed 19 procedures
+    Total duration: 20 minutes
+    PASSED: 19
     FAILED: []
 [END - Summary]

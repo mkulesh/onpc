@@ -215,7 +215,7 @@ class OnpcAppSetup {
       await tu.contextMenu(FAVOURITES.item1, "Create shortcut", waitFor: true);
       await tu.navigateToMedia([tu.getReturnString(), "Radio Channels", "Rock<S>Soul & Funk"],
           ensureVisible: true, ensureAfter: () => find.text(ROCK_STATION.item1));
-      await tu.reopenTabs("SHORTCUTS", "MEDIA");
+      await tu.reopenTabs("SHORTCUTS", "MEDIA", workaroundOnMobil: true);
       await tu.contextMenu(ROCK_STATION.item1, "Create shortcut", waitFor: true);
       await tu.renameShortcuts([
         PLAYLIST,
@@ -270,7 +270,7 @@ class OnpcAppSetup {
       await tu.findAndTap(() => find.text("DAB"));
       await tu.contextMenu(DAB.item1, "Create shortcut", waitFor: true);
       await tu.findAndTap(() => find.text("FM"));
-      await tu.reopenTabs("SHORTCUTS", "MEDIA");
+      await tu.reopenTabs("SHORTCUTS", "MEDIA", workaroundOnMobil: true);
       await tu.contextMenu(FM1.item1, "Create shortcut", waitFor: true);
       await tu.contextMenu(FM2.item1, "Create shortcut", waitFor: true);
       await tu.renameShortcuts([DAB], [], true, ensureItem: FM2.item1);

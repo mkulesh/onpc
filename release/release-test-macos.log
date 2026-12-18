@@ -1,4 +1,4 @@
-Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test date: 2026-12-17 12:29:32.667982
+Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test date: 2026-12-18 13:32:45.759255
 [START - Initial Search]
     Tap: widget with text "192.168.1.80:60128"
     Result: PASSED in 6 seconds
@@ -203,7 +203,6 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     [START - Set maximum volume]
         [START - Open tab: LISTEN]
             skipped since already open
-            Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
         [END - Open tab: LISTEN]
         Tap: widget with widget matching predicate
         Tap: widget with widget matching predicate
@@ -231,7 +230,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
             Tap: widget with text "Main"
         [END - Open driver menu: Main]
     [END - Rename zone[1] to To Onkyo]
-    Result: PASSED in 142 seconds
+    Result: PASSED in 125 seconds
 [END - Initial Setup of Denon AVR]
 [START - Building Favourites for Denon AVR]
     [START - Open tab: SHORTCUTS]
@@ -243,7 +242,6 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     Tap: widget with text "NET"
     [START - Open tab: MEDIA]
         skipped since already open
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
     [END - Open tab: MEDIA]
     [START - Navigate to media]
         Path: [_MEDIA_LIST_TOP_LAYER, Local Music, Kontron DLNA Server, Music]
@@ -327,7 +325,6 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     [END - Rename shortcuts]
     [START - Open tab: SHORTCUTS]
         skipped since already open
-        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
     [END - Open tab: SHORTCUTS]
     [START - Open tab: MEDIA]
         Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
@@ -357,12 +354,6 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Tap: widget with type "ListTile" that are ancestors of widget with text "Rock", delay = 0
         Ensure item in list: Final item
     [END - Navigate to media]
-    [START - Open tab: SHORTCUTS]
-        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
-    [END - Open tab: SHORTCUTS]
-    [START - Open tab: MEDIA]
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
-    [END - Open tab: MEDIA]
     [START - Open context menu: Rock classics]
         Tap: widget with text "Rock classics"
         Tap: widget with text "Create shortcut"
@@ -395,7 +386,6 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     [END - Rename shortcuts]
     [START - Open tab: SHORTCUTS]
         skipped since already open
-        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
     [END - Open tab: SHORTCUTS]
     [START - Open tab: MEDIA]
         Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
@@ -482,12 +472,6 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Tap: widget with text "Create shortcut"
     [END - Open context menu: 17 - BOB!]
     Tap: widget with text "FM"
-    [START - Open tab: SHORTCUTS]
-        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
-    [END - Open tab: SHORTCUTS]
-    [START - Open tab: MEDIA]
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
-    [END - Open tab: MEDIA]
     [START - Open context menu: 2 - 89.80 MHz]
         Tap: widget with text "2 - 89.80 MHz"
         Tap: widget with text "Create shortcut"
@@ -512,7 +496,6 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     [START - Rename shortcuts]
         [START - Open tab: SHORTCUTS]
             skipped since already open
-            Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
         [END - Open tab: SHORTCUTS]
         Ensure item in list: 2 - 89.80 MHz
         [START - Open context menu: 2 - 89.80 MHz]
@@ -528,7 +511,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     [END - Open context menu: 5 - 93.80 MHz]
     Drag item: BOB! on DAB -> drag Offset(0.0, 300.0)
     Tap: widget with text "Deezer Classic Rock", delay = 5
-    Result: PASSED in 217 seconds
+    Result: PASSED in 205 seconds
 [END - Building Favourites for Denon AVR]
 [START - Initial Setup of Onkyo Box]
     [START - Save connection: My Onkyo Box/192.168.1.81]
@@ -654,6 +637,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Setting text: "My Onkyo Player", number of fields = 3, field index = 2
         Tap: widget with text "OK", delay = 5
     [END - Save connection: My Onkyo Player/192.168.1.80]
+    Tap: widget with widget matching predicate
     [START - Change inputs]
         [START - Open settings: Input selectors]
             [START - Open driver menu: Settings]
@@ -755,7 +739,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Open previous screen
         Open previous screen
     [END - Change listening modes]
-    Result: PASSED in 82 seconds
+    Result: PASSED in 83 seconds
 [END - Initial Setup of Onkyo Player]
 [START - Building Favourites for Onkyo Player]
     [START - Open tab: SHORTCUTS]
@@ -947,7 +931,6 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     [END - Open context menu: PureRock.US (Metal)]
     [START - Open tab: MEDIA]
         skipped since already open
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
     [END - Open tab: MEDIA]
     Tap: widget with text "USB Disk", delay = 5
     [START - Navigate to media]
@@ -975,7 +958,6 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     [END - Open context menu: Русский рок]
     [START - Open tab: MEDIA]
         skipped since already open
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
     [END - Open tab: MEDIA]
     Tap: widget with text "DAB"
     [START - Open context menu: Playback mode]
@@ -1011,7 +993,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     [START - Open tab: LISTEN]
         Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
     [END - Open tab: LISTEN]
-    Result: PASSED in 235 seconds
+    Result: PASSED in 233 seconds
 [END - Building Favourites for Onkyo Player]
 [START - Set Onkyo RI devices]
     [START - Open tab: RI]
@@ -1042,7 +1024,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     [START - Open tab: LISTEN]
         Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
     [END - Open tab: LISTEN]
-    Result: PASSED in 13 seconds
+    Result: PASSED in 12 seconds
 [END - Onkyo: Play from DLNA]
 [START - Onkyo: Play from USB]
     [START - Open tab: MEDIA]
@@ -1102,12 +1084,13 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Tap: widget with widget matching predicate
         Tap: widget with text "OK"
     [END - Ensure Audio/Video info]
-    Result: PASSED in 72 seconds
+    Result: PASSED in 71 seconds
 [END - Onkyo: Play from USB]
 [START - Onkyo: Play from Queue]
     [START - Open tab: MEDIA]
         Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
     [END - Open tab: MEDIA]
+    Ensure item in list: List top
     Initial list: [[lib/assets/buttons/cmd_return.svg, Return], [lib/assets/buttons/media_item_music.svg, 01-Metal Heart.flac], [lib/assets/buttons/media_item_music.svg, 02-Midnight Mover.flac], [lib/assets/buttons/media_item_music.svg, 03-Up To The Limit.flac], [lib/assets/buttons/media_item_music.svg, 04-Wrong Is Right.flac], [lib/assets/buttons/media_item_music.svg, 05-Screaming For A Love-Bite.flac], [lib/assets/buttons/media_item_music.svg, 06-Too High To Get It Right.flac], [lib/assets/buttons/media_item_music.svg, 07-Dogs On Leads.flac], [lib/assets/buttons/media_item_music.svg, 08-Teach Us To Survive.flac], [lib/assets/buttons/media_item_music.svg, 09-Living For Tonite.flac], [lib/assets/buttons/media_item_music.svg, 10-Bound To Fail.flac], [lib/assets/buttons/media_item_music.svg, 11-Love Child (Live).flac], [lib/assets/buttons/media_item_music.svg, 12-Living For Tonite (Live).flac]]
     Tap: widget with text "01-Metal Heart.flac"
     Waiting "01-Metal Heart.flac" is playing...
@@ -1121,7 +1104,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Tap: widget with text "Remove all"
     [END - Open context menu: 07-Dogs On Leads.flac]
     Tap: widget with text "Play Queue | items: 0"
-    Result: PASSED in 45 seconds
+    Result: PASSED in 46 seconds
 [END - Onkyo: Play from Queue]
 [START - Onkyo: Play from Deezer]
     [START - Play shortcut: В.Высоцкий]
@@ -1162,7 +1145,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     Tap: 2 widgets with type "ListTile", index 1, delay = 5
     Tap: 2 widgets with type "ListTile", index 1
     Tap: widget with text "Playback mode"
-    Tap: widget with type "ListTile" that are ancestors of widget with text "Playback mode"
+    Tap: 2 widgets with type "ListTile", index 1
     Tap: widget with text "Track menu"
     Tap: widget with type "ListTile" that are ancestors of widget with text "Remove from My Playlists"
     Tap: widget with text "OK"
@@ -1173,6 +1156,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         [START - Open tab: SHORTCUTS]
             Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
         [END - Open tab: SHORTCUTS]
+        Ensure item in list: DAB
         Tap: widget with text "DAB"
         Waiting "Playback mode" is playing...
     [END - Play shortcut: DAB]
@@ -1186,12 +1170,11 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     Tap: widget with widget matching predicate, delay = 10
     Tap: widget with widget matching predicate, delay = 10
     Tap: widget with widget matching predicate
-    Result: PASSED in 28 seconds
+    Result: PASSED in 30 seconds
 [END - Onkyo: Play from DAB]
 [START - Onkyo: Change volume]
     [START - Open tab: LISTEN]
         skipped since already open
-        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
     [END - Open tab: LISTEN]
     Tap: 2 widgets with widget matching predicate, index 0, delay = 5
     Tap: widget with widget matching predicate, delay = 5
@@ -1201,7 +1184,6 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
 [START - Onkyo: Group/Ingroup]
     [START - Open tab: LISTEN]
         skipped since already open
-        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
     [END - Open tab: LISTEN]
     Tap: widget with widget matching predicate
     Tap: widget with text "My Onkyo Box"
@@ -1211,7 +1193,6 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     Tap: widget with widget matching predicate
     [START - Open tab: LISTEN]
         skipped since already open
-        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
     [END - Open tab: LISTEN]
     Tap: widget with widget matching predicate
     Tap: widget with text "My Onkyo Box"
@@ -1334,7 +1315,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Tap: widget with widget matching predicate
         Tap: widget with text "OK"
     [END - Ensure Audio/Video info]
-    Result: PASSED in 98 seconds
+    Result: PASSED in 95 seconds
 [END - Denon: Play from USB]
 [START - Denon: Audio Control for main zone]
     Tap: widget with widget matching predicate
@@ -1408,7 +1389,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     [START - Open tab: LISTEN]
         Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
     [END - Open tab: LISTEN]
-    Result: PASSED in 45 seconds
+    Result: PASSED in 46 seconds
 [END - Denon: Play from Queue]
 [START - Denon: Test HEOS favorites]
     [START - Open tab: MEDIA]
@@ -1447,7 +1428,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Tap: widget with widget matching predicate
         Tap: widget with type "ListTile" that are ancestors of widget with text "Favorite", delay = 0
     [END - Navigate to media]
-    Result: PASSED in 28 seconds
+    Result: PASSED in 29 seconds
 [END - Denon: Test HEOS favorites]
 [START - Denon: Play from Deezer]
     [START - Navigate to media]
@@ -1466,7 +1447,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
         Tap: widget with widget matching predicate
         Tap: widget with text "OK"
     [END - Ensure Audio/Video info]
-    Result: PASSED in 21 seconds
+    Result: PASSED in 22 seconds
 [END - Denon: Play from Deezer]
 [START - Denon: Hide empty items]
     [START - Open tab: MEDIA]
@@ -1497,7 +1478,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     [END - Open context menu: Muse]
     Initial number of items: 7
     Final number of items: 3
-    Result: PASSED in 36 seconds
+    Result: PASSED in 37 seconds
 [END - Denon: Hide empty items]
 [START - Denon: Change listening modes]
     [START - Change listening mode]
@@ -1673,7 +1654,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
     Tap: widget with text "OK"
-    Result: PASSED in 75 seconds
+    Result: PASSED in 76 seconds
 [END - Denon: All zone stereo]
 [START - Denon: Create playlist]
     [START - Open tab: MEDIA]
@@ -1736,7 +1717,7 @@ Test platform: macos/Version 27.2.1 (Build 26B131), app version 2.15.4, test dat
 [END - Denon: Create playlist]
 [START - Summary]
     Executed 30 procedures
-    Total duration: 28 minutes
+    Total duration: 27 minutes
     PASSED: 30
     FAILED: []
 [END - Summary]

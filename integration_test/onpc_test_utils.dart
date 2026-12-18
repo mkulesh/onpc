@@ -150,25 +150,29 @@ class OnpcTestUtils extends OnpcGuiActions {
     final Configuration conf = getConfiguration();
     if (conf.appSettings.openedTab.name.toUpperCase() == s.toUpperCase()) {
       log("skipped since already open");
+    } else {
+      if (swipeLeft) {
+        await tester.drag(find.widgetWithText(Tab, "SHORTCUTS"), Offset(200, 0), warnIfMissed: false);
+        await stepDelayMs();
+      }
+      if (swipeRight) {
+        await tester.drag(find.widgetWithText(Tab, "SHORTCUTS"), Offset(-200, 0), warnIfMissed: false);
+        await stepDelayMs();
+      }
+      await findAndTap(() => find.widgetWithText(Tab, s), ensureAfter: ensureAfter, waitFor: true);
+      await tester.pumpAndSettle();
     }
-    if (swipeLeft) {
-      await tester.drag(find.widgetWithText(Tab, "SHORTCUTS"), Offset(200, 0), warnIfMissed: false);
-      await stepDelayMs();
-    }
-    if (swipeRight) {
-      await tester.drag(find.widgetWithText(Tab, "SHORTCUTS"), Offset(-200, 0), warnIfMissed: false);
-      await stepDelayMs();
-    }
-    await findAndTap(() => find.widgetWithText(Tab, s), ensureAfter: ensureAfter, waitFor: true);
-    await tester.pumpAndSettle();
     endMethod();
   }
 
-  Future<void> reopenTabs(String t1, String t2) async {
-      await openTab(t1);
-      if (t1 != t2) {
-        await openTab(t2);
-      }
+  Future<void> reopenTabs(String t1, String t2, { bool workaroundOnMobil = false }) async {
+    // optional workaroundOnMobil flag: indicates the use of a workaround on a mobile platform
+    // for the strange effect when a list does not react on a long press, single plress or reorder of items
+    if (Platform.isDesktop && workaroundOnMobil) {
+      return;
+    }
+    await openTab(t1);
+    await openTab(t2);
   }
 
   Future<void> navigateToMedia(List<String> list,
@@ -417,9 +421,9 @@ class OnpcTestUtils extends OnpcGuiActions {
     await findAndTap(() => find.text("OK"));
     await closeDriver();
     await openDrawerMenu(newName, ensureAfter: () => find.textContaining("Denon AVR/" + newName));
-    await stepDelaySec(NORMAL_DELAY);
+    await stepDelaySec(SHORT_DELAY);
     await openDrawerMenu("Main", ensureAfter: () => find.textContaining("Denon AVR"));
-    await stepDelaySec(NORMAL_DELAY);
+    await stepDelaySec(SHORT_DELAY);
     endMethod();
   }
 

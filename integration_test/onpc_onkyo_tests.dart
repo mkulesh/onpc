@@ -114,7 +114,8 @@ class OnpcOnkyoTests {
 
   static Future<void> playFromQueue(OnpcTestUtils tu) async {
     await tu.openTab("MEDIA", ensureAfter: () => find.text("Play Queue | items: 27"));
-    await tu.scrollListToTop(find.byType(ReorderableListView));
+    await tu.ensureVisibleInList("List top", find.byType(ReorderableListView),
+            () => find.text("Return"), OnpcTestUtils.LIST_DRAG_OFFSET_UP);
 
     // Get initial list
     List<Pair<String, String>> list = tu.getListContent();
@@ -129,6 +130,7 @@ class OnpcOnkyoTests {
 
     // Reorder list
     final String toReorder = "06-Too High To Get It Right.flac";
+    await tu.reopenTabs("LISTEN", "MEDIA", workaroundOnMobil: true);
     await tu.dragReorderableItem(toReorder, Offset(0, -600), dragIndex: 2);
     await tu.stepDelaySec(OnpcTestUtils.NORMAL_DELAY);
     list = tu.getListContent();
@@ -195,8 +197,9 @@ class OnpcOnkyoTests {
         num: 2, idx: 1, rightClick: true, ensureAfter: () => find.text("Playback mode"));
     await tu.findAndTap(() => find.text("Playback mode"),
         ensureAfter: () => find.widgetWithText(ListTile, "Playback mode"));
-    await tu.findAndTap(() => find.widgetWithText(ListTile, "Playback mode"),
-        rightClick: true, ensureAfter: () => find.text("Track menu"));
+    await tu.reopenTabs("LISTEN", "MEDIA", workaroundOnMobil: true);
+    await tu.findAndTap(() => find.byType(ListTile),
+        num: 2, idx: 1, rightClick: true, ensureAfter: () => find.text("Track menu"));
     await tu.findAndTap(() => find.text("Track menu"),
         ensureAfter: () => find.widgetWithText(ListTile, "Remove from My Playlists"));
     await tu.findAndTap(() => find.widgetWithText(ListTile, "Remove from My Playlists"),
@@ -212,7 +215,7 @@ class OnpcOnkyoTests {
     final String shortcut = "DAB";
 
     // Start playing
-    await tu.playShortcut(shortcut, "DAB", waitPlaying: "Playback mode");
+    await tu.playShortcut(shortcut, "DAB", ensureItem: shortcut, waitPlaying: "Playback mode");
     expect(find.text("DAB | items: 1"), findsOneWidget);
 
     // Check station data
@@ -285,6 +288,7 @@ class OnpcOnkyoTests {
     expect(find.text(DIM_NAME), findsOneWidget);
 
     // Restore dimmer level name
+    await tu.reopenTabs("RI", "DEVICE", workaroundOnMobil: true);
     await tu.contextMenu(DIM_NAME, "Edit");
     await tu.findAndTap(() => find.byTooltip("Delete"));
     await tu.findAndTap(() => find.text("OK"));
