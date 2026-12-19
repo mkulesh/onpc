@@ -1,5 +1,5 @@
 00:00 +0: loading /Users/family/work/android/solutions/onkyoControl/onpc-flutter/integration_test/test_session.dart
-Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 2026-12-18 11:10:54.188321
+Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 2026-12-19 09:52:40.933488
 [START - Initial Search]
     Tap: widget with text "192.168.1.80:60128"
     Result: PASSED in 4 seconds
@@ -224,7 +224,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
             Tap: widget with text "Main"
         [END - Open driver menu: Main]
     [END - Rename zone[1] to To Onkyo]
-    Result: PASSED in 157 seconds
+    Result: PASSED in 156 seconds
 [END - Initial Setup of Denon AVR]
 [START - Building Favourites for Denon AVR]
     [START - Open tab: SHORTCUTS]
@@ -517,7 +517,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [END - Open context menu: 5 - 93.80 MHz]
     Drag item: BOB! on DAB -> drag Offset(0.0, 300.0)
     Tap: widget with text "Deezer Classic Rock", delay = 5
-    Result: PASSED in 235 seconds
+    Result: PASSED in 236 seconds
 [END - Building Favourites for Denon AVR]
 [START - Initial Setup of Onkyo Box]
     [START - Save connection: My Onkyo Box/192.168.1.81]
@@ -531,6 +531,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Setting text: "My Onkyo Box", number of fields = 3, field index = 2
         Tap: widget with text "OK", delay = 5
     [END - Save connection: My Onkyo Box/192.168.1.81]
+    Tap: widget with widget matching predicate
     [START - Change services]
         [START - Open settings: Network services]
             [START - Open driver menu: Settings]
@@ -628,7 +629,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         [END - Test slider: Main:]
         Tap: widget with text "OK"
     [END - Set maximum volume]
-    Result: PASSED in 95 seconds
+    Result: PASSED in 96 seconds
 [END - Initial Setup of Onkyo Box]
 [START - Initial Setup of Onkyo Player]
     [START - Save connection: My Onkyo Player/192.168.1.80]
@@ -642,6 +643,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Setting text: "My Onkyo Player", number of fields = 3, field index = 2
         Tap: widget with text "OK", delay = 5
     [END - Save connection: My Onkyo Player/192.168.1.80]
+    Tap: widget with widget matching predicate
     [START - Change inputs]
         [START - Open settings: Input selectors]
             [START - Open driver menu: Settings]
@@ -743,7 +745,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Open previous screen
         Open previous screen
     [END - Change listening modes]
-    Result: PASSED in 93 seconds
+    Result: PASSED in 96 seconds
 [END - Initial Setup of Onkyo Player]
 [START - Building Favourites for Onkyo Player]
     [START - Open tab: SHORTCUTS]
@@ -997,7 +999,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [START - Open tab: LISTEN]
         Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
     [END - Open tab: LISTEN]
-    Result: PASSED in 251 seconds
+    Result: PASSED in 257 seconds
 [END - Building Favourites for Onkyo Player]
 [START - Set Onkyo RI devices]
     Result: PASSED in 0 seconds
@@ -1073,7 +1075,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Tap: widget with widget matching predicate
         Tap: widget with text "OK"
     [END - Ensure Audio/Video info]
-    Result: PASSED in 73 seconds
+    Result: PASSED in 74 seconds
 [END - Onkyo: Play from USB]
 [START - Onkyo: Play from Queue]
     [START - Open tab: MEDIA]
@@ -1150,7 +1152,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     Tap: widget with text "Track menu"
     Tap: widget with type "ListTile" that are ancestors of widget with text "Remove from My Playlists"
     Tap: widget with text "OK"
-    Result: PASSED in 68 seconds
+    Result: PASSED in 67 seconds
 [END - Onkyo: Play from Deezer]
 [START - Onkyo: Play from DAB]
     [START - Play shortcut: DAB]
@@ -1244,9 +1246,517 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [END - Open tab: RC]
     Result: PASSED in 4 seconds
 [END - Onkyo: Device display]
+[START - Denon: Play from USB]
+    [START - Connect to: My Denon AVR]
+        Open application drawer
+        Tap: widget with text "My Denon AVR", delay = 5
+    [END - Connect to: My Denon AVR]
+    [START - Open driver menu: Main]
+        Open application drawer
+        Tap: widget with text "Main"
+    [END - Open driver menu: Main]
+    [START - Play shortcut: В.Высоцкий]
+        [START - Open tab: SHORTCUTS]
+            Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+        [END - Open tab: SHORTCUTS]
+        Tap: widget with text "В.Высоцкий"
+    [END - Play shortcut: В.Высоцкий]
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    [START - Swipe listening mode: DIRECT]
+    [END - Swipe listening mode: DIRECT]
+    Tap: widget with text "STEREO", delay = 5
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: widget with text "NET"
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Local Music]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Local Music", delay = 0
+    [END - Navigate to media]
+    Tap: widget with type "ListTile" that are ancestors of widget with text "Denon AVR"
+    [START - Search dialog]
+        Tap: widget with widget matching predicate
+        Tap: widget with widget matching predicate (ignoring all but index 0)
+        Setting text: "Accept", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Ensure item in list: Accept
+    [END - Search dialog]
+    Tap: widget with type "ListTile" that are ancestors of widget with text "Accept"
+    [START - Open context menu: Metal Heart]
+        Tap: widget with text "Metal Heart", long press
+        Tap: widget with text "Replace and play"
+    [END - Open context menu: Metal Heart]
+    [START - Search dialog]
+        Tap: widget with widget matching predicate
+        Tap: widget with widget matching predicate (ignoring all but index 1)
+        Setting text: "Absolution", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Ensure item in list: Absolution
+    [END - Search dialog]
+    [START - Open context menu: Absolution]
+        Tap: widget with text "Absolution", long press
+        Tap: widget with text "Add"
+    [END - Open context menu: Absolution]
+    Tap: widget with widget matching predicate
+    Tap: widget with text "Play Queue"
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    Tap: widget with widget matching predicate, delay = 5
+    Tap: widget with widget matching predicate, delay = 5
+    Tap: widget with widget matching predicate, delay = 5
+    Tap: widget with widget matching predicate, delay = 5
+    Tap: widget with widget matching predicate, delay = 5
+    Tap: widget with widget matching predicate
+    Tap: widget with widget matching predicate
+    Tap: widget with widget matching predicate
+    Tap: widget with widget matching predicate
+    Tap: widget with widget matching predicate
+    Ensure item in list: Muse
+    Tap: widget with text "Muse - Fury"
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    [START - Ensure Audio/Video info]
+        Tap: widget with widget matching predicate
+        Tap: widget with text "OK"
+    [END - Ensure Audio/Video info]
+    Result: PASSED in 100 seconds
+[END - Denon: Play from USB]
+[START - Denon: Audio Control for main zone]
+    Tap: widget with widget matching predicate
+    [START - Test slider: Master volume:]
+        Move slider: min = 0.0, max = 60.0, value = 16.0
+        Move slider: min = 0.0, max = 60.0, value = 8.0
+        Move slider: min = 0.0, max = 60.0, value = 0.0
+        Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+    [END - Test slider: Master volume:]
+    [START - Test slider: Bass:]
+        Move slider: min = 0.0, max = 12.0, value = 6.0
+        Move slider: min = 0.0, max = 12.0, value = 2.0
+        Move slider: min = 0.0, max = 12.0, value = 0.0
+        Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+    [END - Test slider: Bass:]
+    [START - Test slider: Treble:]
+        Move slider: min = 0.0, max = 12.0, value = 9.0
+        Move slider: min = 0.0, max = 12.0, value = 5.0
+        Move slider: min = 0.0, max = 12.0, value = 1.0
+        Move slider: min = 0.0, max = 12.0, value = 0.0
+        Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+    [END - Test slider: Treble:]
+    [START - Test slider: Balance:]
+        Move slider: min = -12.0, max = 12.0, value = 0.0
+        Move slider: min = -12.0, max = 12.0, value = -4.0
+        Move slider: min = -12.0, max = 12.0, value = -7.0
+        Move slider: min = -12.0, max = 12.0, value = -10.0
+        Move slider: min = -12.0, max = 12.0, value = -12.0
+        Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+    [END - Test slider: Balance:]
+    Tap: widget with widget matching predicate
+    [START - Test slider: Main:]
+        Move slider: min = 0.0, max = 60.0, value = 16.0
+        Move slider: min = 0.0, max = 60.0, value = 8.0
+        Move slider: min = 0.0, max = 60.0, value = 0.0
+        Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+    [END - Test slider: Main:]
+    Tap: widget with widget matching predicate
+    Tap: widget with widget matching predicate
+    Tap: widget with text "OK"
+    Result: PASSED in 56 seconds
+[END - Denon: Audio Control for main zone]
+[START - Denon: Play from Queue]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: widget with text "NET"
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Play Queue]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Play Queue", delay = 0
+    [END - Navigate to media]
+    Initial list: [[lib/assets/buttons/cmd_return.svg, Return], [lib/assets/buttons/media_item_music.svg, Accept - Metal Heart], [lib/assets/buttons/media_item_music.svg, Accept - Midnight Mover], [lib/assets/buttons/media_item_music.svg, Accept - Up To The Limit], [lib/assets/buttons/media_item_music.svg, Accept - Wrong Is Right], [lib/assets/buttons/media_item_music.svg, Accept - Screaming For A Love-Bite], [lib/assets/buttons/media_item_music.svg, Accept - Too High To Get It Right], [lib/assets/buttons/media_item_music.svg, Accept - Dogs On Leads], [lib/assets/buttons/media_item_music.svg, Accept - Teach Us To Survive], [lib/assets/buttons/media_item_music.svg, Accept - Living For Tonite], [lib/assets/buttons/media_item_music.svg, Accept - Bound To Fail]]
+    Tap: widget with text "Accept - Metal Heart"
+    Waiting "Accept - Metal Heart" is playing...
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Drag item: Accept - Too High To Get It Right -> drag Offset(0.0, -600.0)
+    [START - Open context menu: Accept - Up To The Limit]
+        Tap: widget with text "Accept - Up To The Limit", long press
+        Tap: widget with text "Remove item"
+    [END - Open context menu: Accept - Up To The Limit]
+    [START - Open context menu: Accept - Dogs On Leads]
+        Tap: widget with text "Accept - Dogs On Leads", long press
+        Tap: widget with text "Remove all"
+    [END - Open context menu: Accept - Dogs On Leads]
+    Tap: widget with text "Play Queue | items: 0"
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    Result: PASSED in 52 seconds
+[END - Denon: Play from Queue]
+[START - Denon: Test HEOS favorites]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: widget with text "NET"
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Favorite]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Favorite", delay = 0
+    [END - Navigate to media]
+    Tap: widget with text "PureRock.US (Metal)"
+    Waiting "PureRock.US (Metal)" is playing...
+    [START - Play shortcut: Flow]
+        [START - Open tab: SHORTCUTS]
+            Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+        [END - Open tab: SHORTCUTS]
+        Tap: widget with text "Flow"
+    [END - Play shortcut: Flow]
+    [START - Open context menu: Flow]
+        Tap: widget with text "Flow", long press
+        Tap: widget with text "Remove from HEOS Favorites"
+    [END - Open context menu: Flow]
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Deezer, Flow]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Deezer", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Flow", delay = 0
+    [END - Navigate to media]
+    [START - Open context menu: Flow]
+        Tap: widget with text "Flow", long press
+        Tap: widget with text "Add to HEOS Favorites"
+    [END - Open context menu: Flow]
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Favorite]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Favorite", delay = 0
+    [END - Navigate to media]
+    Result: PASSED in 32 seconds
+[END - Denon: Test HEOS favorites]
+[START - Denon: Play from Deezer]
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Deezer, My Playlists, Favourite tracks]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Deezer", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "My Playlists", delay = 0
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Favourite tracks", delay = 0
+    [END - Navigate to media]
+    Tap: widget with text "Don't You Believe a Stranger"
+    Waiting "Don't You Believe a Stranger" is playing...
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    [START - Ensure Audio/Video info]
+        Tap: widget with widget matching predicate
+        Tap: widget with text "OK"
+    [END - Ensure Audio/Video info]
+    Result: PASSED in 24 seconds
+[END - Denon: Play from Deezer]
+[START - Denon: Hide empty items]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Deezer]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Deezer", delay = 0
+    [END - Navigate to media]
+    [START - Search dialog]
+        Tap: widget with widget matching predicate
+        Tap: widget with widget matching predicate (ignoring all but index 0)
+        Setting text: "Muse", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+    [END - Search dialog]
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: widget with widget matching predicate
+    Setting text: "Muse", number of fields = 1, field index = 0
+    [START - Open context menu: Muse]
+        Tap: 6 widgets with text "Muse", index 4, long press
+        Tap: widget with text "Hide empty items"
+    [END - Open context menu: Muse]
+    Initial number of items: 5
+    Final number of items: 3
+    Result: PASSED in 52 seconds
+[END - Denon: Hide empty items]
+[START - Denon: Change listening modes]
+    [START - Change listening mode]
+        [START - Open tab: LISTEN]
+            Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+        [END - Open tab: LISTEN]
+        Tap: widget with text "PURE DIRECT", delay = 5
+        [START - Ensure Audio/Video info]
+            Tap: widget with widget matching predicate
+            Tap: widget with text "OK"
+        [END - Ensure Audio/Video info]
+        Tap: widget with widget matching predicate
+        Tap: widget with text "OK"
+        [START - Open tab: RC]
+            Tap: widget with type "Tab" that are ancestors of widget with text "RC"
+        [END - Open tab: RC]
+    [END - Change listening mode]
+    [START - Change listening mode]
+        [START - Open tab: LISTEN]
+            Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+        [END - Open tab: LISTEN]
+        Tap: widget with text "DIRECT", delay = 5
+        [START - Ensure Audio/Video info]
+            Tap: widget with widget matching predicate
+            Tap: widget with text "OK"
+        [END - Ensure Audio/Video info]
+        Tap: widget with widget matching predicate
+        Tap: widget with text "OK"
+        [START - Open tab: RC]
+            Tap: widget with type "Tab" that are ancestors of widget with text "RC"
+        [END - Open tab: RC]
+    [END - Change listening mode]
+    [START - Change listening mode]
+        [START - Open tab: LISTEN]
+            Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+        [END - Open tab: LISTEN]
+        Tap: widget with text "STEREO", delay = 5
+        [START - Ensure Audio/Video info]
+            Tap: widget with widget matching predicate
+            Tap: widget with text "OK"
+        [END - Ensure Audio/Video info]
+        Tap: widget with widget matching predicate
+        Tap: widget with text "OK"
+        [START - Open tab: RC]
+            Tap: widget with type "Tab" that are ancestors of widget with text "RC"
+        [END - Open tab: RC]
+        Tap: widget with widget matching predicate
+        Tap: widget with widget matching predicate
+    [END - Change listening mode]
+    Result: PASSED in 48 seconds
+[END - Denon: Change listening modes]
+[START - Denon: Play from DAB]
+    [START - Play shortcut: BOB! on DAB]
+        [START - Open tab: SHORTCUTS]
+            Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+        [END - Open tab: SHORTCUTS]
+        Ensure item in list: ENERGY on FM
+        Tap: widget with text "BOB! on DAB"
+        Ensure item in list: List top
+        Waiting "BOB!" is playing...
+    [END - Play shortcut: BOB! on DAB]
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    [START - Ensure Audio/Video info]
+        Tap: widget with widget matching predicate
+        Tap: widget with text "OK"
+    [END - Ensure Audio/Video info]
+    Tap: widget with widget matching predicate
+    Tap: widget with widget matching predicate
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: widget with text containing OLDIEANT
+    Waiting "OLDIEANT" is playing...
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    Result: PASSED in 37 seconds
+[END - Denon: Play from DAB]
+[START - Denon: Device settings]
+    [START - Open tab: DEVICE]
+        Tap: widget with type "Tab" that are ancestors of widget with text "DEVICE"
+    [END - Open tab: DEVICE]
+    [START - Change friendly name: New Player Name]
+        Setting text: "New Player Name", number of fields = 1, field index = 0
+        Tap: widget with widget matching predicate
+    [END - Change friendly name: New Player Name]
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    [START - Open tab: DEVICE]
+        Tap: widget with type "Tab" that are ancestors of widget with text "DEVICE"
+    [END - Open tab: DEVICE]
+    [START - Change friendly name: Denon AVR]
+        Setting text: "Denon AVR", number of fields = 1, field index = 0
+        Tap: widget with widget matching predicate
+    [END - Change friendly name: Denon AVR]
+    [START - Open context menu: Bright]
+        Tap: widget with text "Bright", long press
+        Tap: widget with text "Edit"
+    [END - Open context menu: Bright]
+    Setting text: "Super-Bright", number of fields = 2, field index = 1
+    Tap: widget with text "OK"
+    [START - Open tab: SHORTCUTS]
+        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+    [END - Open tab: SHORTCUTS]
+    [START - Open tab: DEVICE]
+        Tap: widget with type "Tab" that are ancestors of widget with text "DEVICE"
+    [END - Open tab: DEVICE]
+    [START - Open context menu: Super-Bright]
+        Tap: widget with text "Super-Bright", long press
+        Tap: widget with text "Edit"
+    [END - Open context menu: Super-Bright]
+    Tap: widget with widget matching predicate
+    Tap: widget with text "OK"
+    Result: PASSED in 48 seconds
+[END - Denon: Device settings]
+[START - Denon: All zone stereo]
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    Tap: widget with text "ALL ZONE STEREO"
+    [START - Open driver menu: To Onkyo]
+        Open application drawer
+        Tap: widget with text "To Onkyo"
+    [END - Open driver menu: To Onkyo]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: widget with text "NET"
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Local Music]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Local Music", delay = 0
+    [END - Navigate to media]
+    Tap: widget with type "ListTile" that are ancestors of widget with text "Denon AVR"
+    [START - Search dialog]
+        Tap: widget with widget matching predicate
+        Tap: widget with widget matching predicate (ignoring all but index 1)
+        Setting text: "Reload", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Ensure item in list: Reload
+    [END - Search dialog]
+    [START - Open context menu: Reload]
+        Tap: widget with text "Reload", long press
+        Tap: widget with text "Replace and play"
+    [END - Open context menu: Reload]
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    Tap: widget with text "Metallica"
+    Tap: widget with widget matching predicate
+    [START - Test slider: Balance:]
+        Move slider: min = -12.0, max = 12.0, value = 0.0
+        Move slider: min = -12.0, max = 12.0, value = -4.0
+        Move slider: min = -12.0, max = 12.0, value = -7.0
+        Move slider: min = -12.0, max = 12.0, value = -10.0
+        Move slider: min = -12.0, max = 12.0, value = -12.0
+        Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+    [END - Test slider: Balance:]
+    Tap: widget with widget matching predicate
+    [START - Test slider: Main:]
+        Move slider: min = 0.0, max = 60.0, value = 16.0
+        Move slider: min = 0.0, max = 60.0, value = 8.0
+        Move slider: min = 0.0, max = 60.0, value = 0.0
+        Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+    [END - Test slider: Main:]
+    [START - Test slider: To Onkyo:]
+        Move slider: min = 0.0, max = 60.0, value = 50.0
+        Move slider: min = 0.0, max = 60.0, value = 28.0
+        Move slider: min = 0.0, max = 60.0, value = 8.0
+        Move slider: min = 0.0, max = 60.0, value = 0.0
+        Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+    [END - Test slider: To Onkyo:]
+    Tap: widget with widget matching predicate
+    Tap: widget with widget matching predicate
+    Tap: widget with text "OK"
+    Result: PASSED in 78 seconds
+[END - Denon: All zone stereo]
+[START - Denon: Create playlist]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: widget with text "NET"
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Local Music]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Local Music", delay = 0
+    [END - Navigate to media]
+    Tap: widget with type "ListTile" that are ancestors of widget with text "Denon AVR"
+    [START - Search dialog]
+        Tap: widget with widget matching predicate
+        Tap: widget with widget matching predicate (ignoring all but index 1)
+        Setting text: "Joyful", number of fields = 1, field index = 0
+        Tap: widget with text "OK"
+        Ensure item in list: Joyful
+    [END - Search dialog]
+    [START - Open context menu: Joyful]
+        Tap: widget with text "Joyful", long press
+        Tap: widget with text "Replace and play"
+    [END - Open context menu: Joyful]
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Play Queue]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Play Queue", delay = 0
+    [END - Navigate to media]
+    Tap: widget with text "Ayo - Without You"
+    Tap: widget with widget matching predicate
+    Setting text: "0 - My test playlist", number of fields = 1, field index = 0
+    Tap: widget with text "OK"
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Play List]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Play List", delay = 0
+    [END - Navigate to media]
+    Tap: widget with text "0 - My test playlist"
+    Tap: widget with text "Ayo - Letter By Letter"
+    Tap: widget with text "0 - My test playlist | items: 12"
+    [START - Open context menu: 0 - My test playlist]
+        Tap: widget with text "0 - My test playlist", long press
+        Tap: widget with text "Rename playlist"
+    [END - Open context menu: 0 - My test playlist]
+    Setting text: "0 - My test playlist1", number of fields = 1, field index = 0
+    Tap: widget with text "OK"
+    [START - Open tab: LISTEN]
+        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
+    [END - Open tab: LISTEN]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
+    Tap: widget with text "0 - My test playlist1"
+    Tap: widget with text "Ayo - Without You"
+    Tap: widget with text "0 - My test playlist1 | items: 12"
+    [START - Open context menu: 0 - My test playlist1]
+        Tap: widget with text "0 - My test playlist1", long press
+        Tap: widget with text "Delete playlist"
+    [END - Open context menu: 0 - My test playlist1]
+    [START - Navigate to media]
+        Path: [_MEDIA_LIST_TOP_LAYER, Play List]
+        Tap: widget with widget matching predicate
+        Tap: widget with type "ListTile" that are ancestors of widget with text "Play List", delay = 0
+    [END - Navigate to media]
+    Result: PASSED in 60 seconds
+[END - Denon: Create playlist]
 [START - Summary]
-    Executed 19 procedures
-    Total duration: 20 minutes
-    PASSED: 19
+    Executed 30 procedures
+    Total duration: 30 minutes
+    PASSED: 30
     FAILED: []
 [END - Summary]

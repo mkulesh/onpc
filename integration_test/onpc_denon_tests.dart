@@ -248,6 +248,7 @@ class OnpcDenonTests {
 
     // Reorder list
     final String toReorder = "Accept - Too High To Get It Right";
+    await tu.reopenTabs("LISTEN", "MEDIA", workaroundOnMobil: true);
     await tu.dragReorderableItem(toReorder, Offset(0, -600), dragIndex: 2);
     await tu.stepDelaySec(OnpcTestUtils.NORMAL_DELAY);
     list = tu.getListContent();
@@ -307,6 +308,7 @@ class OnpcDenonTests {
     expect(find.text(shortcut), findsNothing);
 
     // Add to HEOS again
+    await tu.reopenTabs("LISTEN", "MEDIA", workaroundOnMobil: true);
     await tu.navigateToMedia([OnpcTestUtils.TOP_LAYER, "Deezer", "Flow"]);
     await tu.ensureVisible(() => find.text("Flow | items: 1"));
     await tu.contextMenu(shortcut, "Add to HEOS Favorites", checkItems: [
@@ -326,6 +328,7 @@ class OnpcDenonTests {
   static Future<void> playFromDeezer(OnpcTestUtils tu) async {
     // Play from Deezer favourites
     final String toPlay = "Don't You Believe a Stranger";
+    await tu.reopenTabs("LISTEN", "MEDIA", workaroundOnMobil: true);
     await tu.navigateToMedia([OnpcTestUtils.TOP_LAYER, "Deezer", "My Playlists", "Favourite tracks"]);
     await tu.ensureVisible(() => find.textContaining("Favourite tracks | items: "));
     expect(find.text(toPlay), findsOneWidget);
@@ -433,6 +436,7 @@ class OnpcDenonTests {
     expect(find.text(DIM_NAME), findsOneWidget);
 
     // Restore dimmer level name
+    await tu.reopenTabs("SHORTCUTS", "DEVICE", workaroundOnMobil: true);
     await tu.contextMenu(DIM_NAME, "Edit");
     await tu.findAndTap(() => find.byTooltip("Delete"));
     await tu.findAndTap(() => find.text("OK"));
@@ -524,6 +528,7 @@ class OnpcDenonTests {
     ]);
     await tu.setText(1, 0, playlist1);
     await tu.findAndTap(() => find.text("OK"));
+    await tu.reopenTabs("LISTEN", "MEDIA", workaroundOnMobil: true);
     await tu.findAndTap(() => find.text(playlist1), waitFor: true);
     await tu.findAndTap(() => find.text(artist + " - " + song1), waitFor: true);
     await tu.findAndTap(() => find.text(playlist1 + " | " + items), waitFor: true);
