@@ -1,32 +1,24 @@
 00:00 +0: loading /Users/family/work/android/solutions/onkyoControl/onpc-flutter/integration_test/test_session.dart
-Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 2026-12-19 09:52:40.933488
+Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 2026-12-20 10:49:25.297281
 [START - Initial Search]
     Tap: widget with text "192.168.1.80:60128"
-    Result: PASSED in 4 seconds
+    Result: PASSED in 7 seconds
 [END - Initial Search]
-[START - About Screen]
-    [START - Open driver menu: About]
-        Open application drawer
-        Tap: widget with text "About"
-    [END - Open driver menu: About]
-    Open previous screen
-    Result: PASSED in 2 seconds
-[END - About Screen]
 [START - Change Basic Settings]
     [START - Open driver menu: Settings]
         Open application drawer
         Tap: widget with text "Settings"
     [END - Open driver menu: Settings]
-    [START - Change parameter: Theme]
-        Ensure item in list: Theme
-        Tap: widget with text "Theme"
-        Tap: widget with text containing Light (Purple and Green)
-    [END - Change parameter: Theme]
     [START - Change parameter: App language]
         Ensure item in list: App language
         Tap: widget with text "App language"
         Tap: widget with text containing English
     [END - Change parameter: App language]
+    [START - Change parameter: Theme]
+        Ensure item in list: Theme
+        Tap: widget with text "Theme"
+        Tap: widget with text containing Dark (Dim Gray and Yellow)
+    [END - Change parameter: Theme]
     [START - Change parameter: Sound control]
         Ensure item in list: Sound control
         Tap: widget with text "Sound control"
@@ -47,6 +39,14 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     Open previous screen
     Result: PASSED in 22 seconds
 [END - Change Basic Settings]
+[START - About Screen]
+    [START - Open driver menu: About]
+        Open application drawer
+        Tap: widget with text "About"
+    [END - Open driver menu: About]
+    Open previous screen
+    Result: PASSED in 2 seconds
+[END - About Screen]
 [START - Change Tab Layout]
     [START - Open driver menu: Tab layout]
         Open application drawer
@@ -68,6 +68,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Setting text: "My Denon AVR", number of fields = 3, field index = 2
         Tap: widget with text "OK", delay = 5
     [END - Save connection: My Denon AVR/192.168.1.82]
+    Tap: widget with widget matching predicate
     [START - Change inputs]
         [START - Open settings: Input selectors]
             [START - Open driver menu: Settings]
@@ -224,7 +225,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
             Tap: widget with text "Main"
         [END - Open driver menu: Main]
     [END - Rename zone[1] to To Onkyo]
-    Result: PASSED in 156 seconds
+    Result: PASSED in 158 seconds
 [END - Initial Setup of Denon AVR]
 [START - Building Favourites for Denon AVR]
     [START - Open tab: SHORTCUTS]
@@ -337,6 +338,12 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Tap: widget with text "Favourite tracks", long press
         Tap: widget with text "Create shortcut"
     [END - Open context menu: Favourite tracks]
+    [START - Open tab: SHORTCUTS]
+        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+    [END - Open tab: SHORTCUTS]
+    [START - Open tab: MEDIA]
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
+    [END - Open tab: MEDIA]
     [START - Navigate to media]
         Path: [Return, Radio Channels, Rock<S>Soul & Funk]
         Ensure item in list: Return
@@ -348,12 +355,6 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Tap: widget with type "ListTile" that are ancestors of widget with text "Rock", delay = 0
         Ensure item in list: Final item
     [END - Navigate to media]
-    [START - Open tab: SHORTCUTS]
-        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
-    [END - Open tab: SHORTCUTS]
-    [START - Open tab: MEDIA]
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
-    [END - Open tab: MEDIA]
     [START - Open context menu: Rock classics]
         Tap: widget with text "Rock classics", long press
         Tap: widget with text "Create shortcut"
@@ -511,13 +512,14 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Setting text: "ENERGY on FM", number of fields = 1, field index = 0
         Tap: widget with text "OK"
     [END - Rename shortcuts]
+    Ensure item in list: List bottom
     [START - Open context menu: 5 - 93.80 MHz]
         Tap: widget with text "5 - 93.80 MHz", long press
         Tap: widget with text "Delete"
     [END - Open context menu: 5 - 93.80 MHz]
     Drag item: BOB! on DAB -> drag Offset(0.0, 300.0)
     Tap: widget with text "Deezer Classic Rock", delay = 5
-    Result: PASSED in 236 seconds
+    Result: PASSED in 238 seconds
 [END - Building Favourites for Denon AVR]
 [START - Initial Setup of Onkyo Box]
     [START - Save connection: My Onkyo Box/192.168.1.81]
@@ -629,7 +631,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         [END - Test slider: Main:]
         Tap: widget with text "OK"
     [END - Set maximum volume]
-    Result: PASSED in 96 seconds
+    Result: PASSED in 91 seconds
 [END - Initial Setup of Onkyo Box]
 [START - Initial Setup of Onkyo Player]
     [START - Save connection: My Onkyo Player/192.168.1.80]
@@ -745,7 +747,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Open previous screen
         Open previous screen
     [END - Change listening modes]
-    Result: PASSED in 96 seconds
+    Result: PASSED in 92 seconds
 [END - Initial Setup of Onkyo Player]
 [START - Building Favourites for Onkyo Player]
     [START - Open tab: SHORTCUTS]
@@ -917,6 +919,9 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Setting text: "Deezer Rock & Roll", number of fields = 1, field index = 0
         Tap: widget with text "OK"
     [END - Rename shortcuts]
+    [START - Open tab: SHORTCUTS]
+        skipped since already open
+    [END - Open tab: SHORTCUTS]
     [START - Open tab: MEDIA]
         Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
     [END - Open tab: MEDIA]
@@ -935,8 +940,11 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Tap: widget with text "PureRock.US (Metal)", long press
         Tap: widget with text "Create shortcut"
     [END - Open context menu: PureRock.US (Metal)]
+    [START - Open tab: SHORTCUTS]
+        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+    [END - Open tab: SHORTCUTS]
     [START - Open tab: MEDIA]
-        skipped since already open
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
     [END - Open tab: MEDIA]
     Tap: widget with text "USB Disk", delay = 5
     [START - Navigate to media]
@@ -962,8 +970,11 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Tap: widget with text "Русский рок", long press
         Tap: widget with text "Create shortcut"
     [END - Open context menu: Русский рок]
+    [START - Open tab: SHORTCUTS]
+        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
+    [END - Open tab: SHORTCUTS]
     [START - Open tab: MEDIA]
-        skipped since already open
+        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
     [END - Open tab: MEDIA]
     Tap: widget with text "DAB"
     [START - Open context menu: Playback mode]
@@ -999,7 +1010,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [START - Open tab: LISTEN]
         Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
     [END - Open tab: LISTEN]
-    Result: PASSED in 257 seconds
+    Result: PASSED in 267 seconds
 [END - Building Favourites for Onkyo Player]
 [START - Set Onkyo RI devices]
     Result: PASSED in 0 seconds
@@ -1152,7 +1163,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     Tap: widget with text "Track menu"
     Tap: widget with type "ListTile" that are ancestors of widget with text "Remove from My Playlists"
     Tap: widget with text "OK"
-    Result: PASSED in 67 seconds
+    Result: PASSED in 66 seconds
 [END - Onkyo: Play from Deezer]
 [START - Onkyo: Play from DAB]
     [START - Play shortcut: DAB]
@@ -1324,13 +1335,13 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Tap: widget with widget matching predicate
         Tap: widget with text "OK"
     [END - Ensure Audio/Video info]
-    Result: PASSED in 100 seconds
+    Result: PASSED in 101 seconds
 [END - Denon: Play from USB]
 [START - Denon: Audio Control for main zone]
     Tap: widget with widget matching predicate
     [START - Test slider: Master volume:]
-        Move slider: min = 0.0, max = 60.0, value = 16.0
-        Move slider: min = 0.0, max = 60.0, value = 8.0
+        Move slider: min = 0.0, max = 60.0, value = 15.0
+        Move slider: min = 0.0, max = 60.0, value = 7.0
         Move slider: min = 0.0, max = 60.0, value = 0.0
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
@@ -1370,7 +1381,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
     Tap: widget with text "OK"
-    Result: PASSED in 56 seconds
+    Result: PASSED in 57 seconds
 [END - Denon: Audio Control for main zone]
 [START - Denon: Play from Queue]
     [START - Open tab: MEDIA]
@@ -1404,7 +1415,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [START - Open tab: LISTEN]
         Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
     [END - Open tab: LISTEN]
-    Result: PASSED in 52 seconds
+    Result: PASSED in 51 seconds
 [END - Denon: Play from Queue]
 [START - Denon: Test HEOS favorites]
     [START - Open tab: MEDIA]
@@ -1474,7 +1485,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Tap: widget with widget matching predicate
         Tap: widget with text "OK"
     [END - Ensure Audio/Video info]
-    Result: PASSED in 24 seconds
+    Result: PASSED in 25 seconds
 [END - Denon: Play from Deezer]
 [START - Denon: Hide empty items]
     [START - Open tab: MEDIA]
@@ -1505,7 +1516,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [END - Open context menu: Muse]
     Initial number of items: 5
     Final number of items: 3
-    Result: PASSED in 52 seconds
+    Result: PASSED in 41 seconds
 [END - Denon: Hide empty items]
 [START - Denon: Change listening modes]
     [START - Change listening mode]
@@ -1555,7 +1566,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Tap: widget with widget matching predicate
         Tap: widget with widget matching predicate
     [END - Change listening mode]
-    Result: PASSED in 48 seconds
+    Result: PASSED in 49 seconds
 [END - Denon: Change listening modes]
 [START - Denon: Play from DAB]
     [START - Play shortcut: BOB! on DAB]
@@ -1584,7 +1595,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [START - Open tab: LISTEN]
         Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
     [END - Open tab: LISTEN]
-    Result: PASSED in 37 seconds
+    Result: PASSED in 36 seconds
 [END - Denon: Play from DAB]
 [START - Denon: Device settings]
     [START - Open tab: DEVICE]
@@ -1687,7 +1698,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
     Tap: widget with text "OK"
-    Result: PASSED in 78 seconds
+    Result: PASSED in 77 seconds
 [END - Denon: All zone stereo]
 [START - Denon: Create playlist]
     [START - Open tab: MEDIA]

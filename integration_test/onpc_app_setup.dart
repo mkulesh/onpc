@@ -54,13 +54,15 @@ class OnpcAppSetup {
   }
 
   static Future<void> changeAppSettings(final OnpcTestUtils tu) async {
-    await tu.openDrawerMenu("Settings", ensureAfter: () => find.text("Theme"));
+    await tu.openDrawerMenu(Strings.drawer_app_settings, ensureAfter: () => find.text(Strings.pref_theme));
     try {
+      await tu.changeParameter(Strings.pref_language, "English");
       if (Platform.isDesktop) {
         await tu.changeParameter("Text and buttons size", "Small");
+        await tu.changeParameter("Theme", "Light (Purple and Green)");
+      } else {
+        await tu.changeParameter("Theme", "Dark (Dim Gray and Yellow)");
       }
-      await tu.changeParameter("Theme", "Light (Purple and Green)");
-      await tu.changeParameter("App language", "English");
 
       // Audio control
       await tu.changeParameter("Sound control", "Automatic", pressOk: true);
@@ -213,9 +215,9 @@ class OnpcAppSetup {
       await tu.navigateToMedia([OnpcTestUtils.TOP_LAYER, "Deezer", "My Playlists"]);
       await tu.contextMenu(PLAYLIST.item1, "Create shortcut", waitFor: true);
       await tu.contextMenu(FAVOURITES.item1, "Create shortcut", waitFor: true);
+      await tu.reopenTabs("SHORTCUTS", "MEDIA", workaroundOnMobil: true);
       await tu.navigateToMedia([tu.getReturnString(), "Radio Channels", "Rock<S>Soul & Funk"],
           ensureVisible: true, ensureAfter: () => find.text(ROCK_STATION.item1));
-      await tu.reopenTabs("SHORTCUTS", "MEDIA", workaroundOnMobil: true);
       await tu.contextMenu(ROCK_STATION.item1, "Create shortcut", waitFor: true);
       await tu.renameShortcuts([
         PLAYLIST,
@@ -275,6 +277,8 @@ class OnpcAppSetup {
       await tu.contextMenu(FM2.item1, "Create shortcut", waitFor: true);
       await tu.renameShortcuts([DAB], [], true, ensureItem: FM2.item1);
       await tu.renameShortcuts([FM1], [], true);
+      await tu.ensureVisibleInList(
+          "List bottom", find.byType(ReorderableListView), () => find.text(FM2.item1), OnpcTestUtils.LIST_DRAG_OFFSET);
       await tu.contextMenu(FM2.item1, "Delete", waitFor: true);
       await tu.dragReorderableItem(DAB.item2, OnpcTestUtils.LIST_DRAG_OFFSET_UP, dragIndex: 2);
     }
@@ -479,7 +483,7 @@ class OnpcAppSetup {
     }
 
     if (tuneIn) {
-      await tu.openTab("MEDIA");
+      await tu.reopenTabs("SHORTCUTS", "MEDIA");
       await tu.findAndTap(() => find.text("NET"), delay: OnpcTestUtils.NORMAL_DELAY);
       await tu.navigateToMedia([OnpcTestUtils.TOP_LAYER, "TuneIn Radio", "My Presets"]);
       await tu.contextMenu("Absolute Classic Hits (Classic Hits)", "Create shortcut", waitFor: true);
@@ -487,7 +491,7 @@ class OnpcAppSetup {
     }
 
     if (usbMusic) {
-      await tu.openTab("MEDIA");
+      await tu.reopenTabs("SHORTCUTS", "MEDIA");
       await tu.findAndTap(() => find.text("USB Disk"), delay: OnpcTestUtils.NORMAL_DELAY);
       await tu.navigateToMedia([OnpcTestUtils.TOP_LAYER, "onkyo_music"]);
       await tu.contextMenu("Disco", "Create shortcut", waitFor: true);
@@ -503,7 +507,7 @@ class OnpcAppSetup {
     if (radio) {
       final Pair<String, String> DAB = Pair<String, String>("Playback mode", "DAB");
       final Pair<String, String> FM = Pair<String, String>("2 - EnrgyBRE - 89.80 MHz", "ENERGY");
-      await tu.openTab("MEDIA");
+      await tu.reopenTabs("SHORTCUTS", "MEDIA", workaroundOnMobil: true);
       await tu.findAndTap(() => find.text("DAB"), ensureAfter: () => find.text(DAB.item1));
       await tu.contextMenu(DAB.item1, "Create shortcut", waitFor: true);
       await tu.findAndTap(() => find.text("FM"), ensureAfter: () => find.text(FM.item1));

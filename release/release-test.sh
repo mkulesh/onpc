@@ -19,8 +19,8 @@
 # iOS Device Information:
 #   List devices & IDs:  xcrun xctrace list devices
 #   Favorite Device IDs:
-#     - iPad (18.7.12):                     48c6c5fc5e9d64ed102d6f01dff41154255a86da
 #     - iPhone 18 Pro Simulator (27.2):     ECCFBAEB-FAB8-4F4E-8FD6-646BC1C7DD09
+#     - iPhone Duo Simulator (27.2):        1865B816-F6DE-42F8-B510-9D95BD573D21
 #
 
 # Exit immediately if any command exits with a non-zero status
@@ -101,7 +101,7 @@ test_ios() {
         xcrun simctl uninstall booted com.mkulesh.onpc 2>/dev/null || true
     fi
     echo "Starting test on iOS in directory $(pwd)"
-    if flutter test -d "$DEVICE" "integration_test/test_session.dart" "$FLUTTER_ARGS" > release-test-ios.tmp 2>&1; then
+    if flutter test -d "$DEVICE" --no-uninstall "integration_test/test_session.dart" "$FLUTTER_ARGS" > release-test-ios.tmp 2>&1; then
         echo "✅ test_session.dart completed"
     else
         echo "❌ test_session.dart aborted"

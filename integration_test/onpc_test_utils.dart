@@ -320,14 +320,14 @@ class OnpcTestUtils extends OnpcGuiActions {
     await ensureVisibleInList(
         paramName, find.byType(ListView), () => find.text(scrollTo ?? paramName), LIST_DRAG_OFFSET);
     if (find.textContaining(paramValue).evaluate().isEmpty) {
-      await findAndTap(() => find.text(paramName), ensureAfter: () => find.text("CANCEL"));
+      await findAndTap(() => find.text(paramName), ensureAfter: () => find.text(Strings.action_cancel.toUpperCase()));
       if (ignoreMissing && find.textContaining(paramValue).evaluate().isEmpty) {
-        await findAndTap(() => find.text("CANCEL"));
+        await findAndTap(() => find.text(Strings.action_cancel.toUpperCase()));
         return;
       }
       await findAndTap(() => find.textContaining(paramValue));
       if (pressOk) {
-        await findAndTap(() => find.text("OK"));
+        await findAndTap(() => find.text(Strings.action_ok.toUpperCase()));
       }
       expect(find.textContaining(paramValue), findsOneWidget);
     }

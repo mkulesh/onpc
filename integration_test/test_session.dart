@@ -26,8 +26,8 @@ import 'onpc_test_utils.dart';
 // flutter test integration_test/test_session.dart --dart-define=GROUP=setup
 final List<OnpcTestProcedure> setupProcedures = [
   OnpcTestProcedure(OnpcAppSetup.initialSearch, "Initial Search"),
-  OnpcTestProcedure(OnpcAppSetup.aboutScreen, "About Screen"),
   OnpcTestProcedure(OnpcAppSetup.changeAppSettings, "Change Basic Settings"),
+  OnpcTestProcedure(OnpcAppSetup.aboutScreen, "About Screen"),
   OnpcTestProcedure(OnpcAppSetup.changeListenLayout, "Change Tab Layout"),
   OnpcTestProcedure(OnpcAppSetup.setupDenon, "Initial Setup of Denon AVR"),
   OnpcTestProcedure(OnpcAppSetup.buildDenonFavourites, "Building Favourites for Denon AVR"),
