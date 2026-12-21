@@ -3,24 +3,28 @@
 # Integration Test Runner Script
 # ------------------------------
 # Runs Flutter integration tests (integration_test/test_session.dart) on a target platform
-# (macOS, Linux, Windows, or iOS) with optional test group filtering and log output collection.
+# (macOS, Linux, Windows, iOS, or Android) with optional test group filtering and log output collection.
 #
 # Parameters and Flags:
 #   --setup              Include 'setup' test group
-#                        (clears app configuration or uninstalls iOS app before testing).
+#                        (clears app configuration or uninstalls iOS/Android app before testing).
 #   --onkyo              Include 'onkyo' test group.
 #   --denon              Include 'denon' test group.
+#   --android            Target platform Android.
 #   --ios                Target platform iOS.
 #   --macos              Target platform macOS.
 #   --linux              Target platform Linux.
 #   --windows            Target platform Windows.
-#   -d, --device <id>    Specify custom target device ID (defaults to 'ios').
+#   -d, --device <id>    Specify custom target device ID (defaults to platform default, e.g. 'ios' or 'android').
 #
 # iOS Device Information:
 #   List devices & IDs:  xcrun xctrace list devices
 #   Favorite Device IDs:
 #     - iPhone 18 Pro Simulator (27.2):     ECCFBAEB-FAB8-4F4E-8FD6-646BC1C7DD09
 #     - iPhone Duo Simulator (27.2):        1865B816-F6DE-42F8-B510-9D95BD573D21
+#
+# Android Device Information:
+#   List devices & IDs:  adb devices
 #
 
 # Exit immediately if any command exits with a non-zero status
@@ -109,6 +113,22 @@ test_ios() {
     grep "OnpcTestLog\|integration_test" release-test-ios.tmp | sed 's/.*onpc: *#[0-9]* *OnpcTestLog: //' > release/release-test-ios.log
 }
 
+test_android() {
+    local FLUTTER_ARGS="$1"
+    local DEVICE="${CUSTOM_DEVICE:-android}"
+    if [[ -z "$FLUTTER_ARGS" ]] || [[ "$FLUTTER_ARGS" == *"setup"* ]]; then
+        echo "Clearing Android app configuration..."
+        adb uninstall com.mkulesh.onpc.plus 2>/dev/null || true
+    fi
+    echo "Starting test on Android in directory $(pwd)"
+    if flutter test -d "$DEVICE" --no-uninstall "integration_test/test_session.dart" "$FLUTTER_ARGS" > release-test-android.tmp 2>&1; then
+        echo "✅ test_session.dart completed"
+    else
+        echo "❌ test_session.dart aborted"
+    fi
+    grep "OnpcTestLog\|integration_test" release-test-android.tmp | sed 's/.*onpc: *#[0-9]* *OnpcTestLog: //' > release/release-test-android.log
+}
+
 # Get current host platform mode
 get-host-platform() {
     if [[ "$(uname)" == "Darwin" ]]; then
@@ -147,6 +167,10 @@ main() {
                 SELECTED_GROUPS="${SELECTED_GROUPS}denon,"
                 shift
                 ;;
+            --android)
+                TARGET_PLATFORM="android"
+                shift
+                ;;
             --ios)
                 TARGET_PLATFORM="ios"
                 shift
@@ -173,7 +197,7 @@ main() {
                 fi
                 ;;
             *)
-                echo "Error: Invalid argument '$1'. Allowed values: --setup, --onkyo, --denon, --ios, --macos, --linux, --windows, -d|--device <id>"
+                echo "Error: Invalid argument '$1'. Allowed values: --setup, --onkyo, --denon, --android, --ios, --macos, --linux, --windows, -d|--device <id>"
                 exit 1
                 ;;
         esac
@@ -194,6 +218,9 @@ main() {
     fi
 
     case "$TARGET_PLATFORM" in
+        android)
+            test_android "$TEST_ARGS"
+            ;;
         macos)
             test_mac "$TEST_ARGS"
             ;;

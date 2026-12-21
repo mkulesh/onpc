@@ -130,7 +130,7 @@ class OnpcOnkyoTests {
 
     // Reorder list
     final String toReorder = "06-Too High To Get It Right.flac";
-    await tu.reopenTabs("LISTEN", "MEDIA", workaroundOnMobil: true);
+    await tu.reopenTabs("LISTEN", "MEDIA", iosWorkaround: true);
     await tu.dragReorderableItem(toReorder, Offset(0, -600), dragIndex: 2);
     await tu.stepDelaySec(OnpcTestUtils.NORMAL_DELAY);
     list = tu.getListContent();
@@ -197,7 +197,7 @@ class OnpcOnkyoTests {
         num: 2, idx: 1, rightClick: true, ensureAfter: () => find.text("Playback mode"));
     await tu.findAndTap(() => find.text("Playback mode"),
         ensureAfter: () => find.widgetWithText(ListTile, "Playback mode"));
-    await tu.reopenTabs("LISTEN", "MEDIA", workaroundOnMobil: true);
+    await tu.reopenTabs("LISTEN", "MEDIA", iosWorkaround: true);
     await tu.findAndTap(() => find.byType(ListTile),
         num: 2, idx: 1, rightClick: true, ensureAfter: () => find.text("Track menu"));
     await tu.findAndTap(() => find.text("Track menu"),
@@ -288,7 +288,7 @@ class OnpcOnkyoTests {
     expect(find.text(DIM_NAME), findsOneWidget);
 
     // Restore dimmer level name
-    await tu.reopenTabs("RI", "DEVICE", workaroundOnMobil: true);
+    await tu.reopenTabs("RI", "DEVICE", iosWorkaround: true);
     await tu.contextMenu(DIM_NAME, "Edit");
     await tu.findAndTap(() => find.byTooltip("Delete"));
     await tu.findAndTap(() => find.text("OK"));

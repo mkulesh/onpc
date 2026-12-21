@@ -215,7 +215,7 @@ class OnpcAppSetup {
       await tu.navigateToMedia([OnpcTestUtils.TOP_LAYER, "Deezer", "My Playlists"]);
       await tu.contextMenu(PLAYLIST.item1, "Create shortcut", waitFor: true);
       await tu.contextMenu(FAVOURITES.item1, "Create shortcut", waitFor: true);
-      await tu.reopenTabs("SHORTCUTS", "MEDIA", workaroundOnMobil: true);
+      await tu.reopenTabs("SHORTCUTS", "MEDIA", iosWorkaround: true);
       await tu.navigateToMedia([tu.getReturnString(), "Radio Channels", "Rock<S>Soul & Funk"],
           ensureVisible: true, ensureAfter: () => find.text(ROCK_STATION.item1));
       await tu.contextMenu(ROCK_STATION.item1, "Create shortcut", waitFor: true);
@@ -272,7 +272,7 @@ class OnpcAppSetup {
       await tu.findAndTap(() => find.text("DAB"));
       await tu.contextMenu(DAB.item1, "Create shortcut", waitFor: true);
       await tu.findAndTap(() => find.text("FM"));
-      await tu.reopenTabs("SHORTCUTS", "MEDIA", workaroundOnMobil: true);
+      await tu.reopenTabs("SHORTCUTS", "MEDIA", iosWorkaround: true);
       await tu.contextMenu(FM1.item1, "Create shortcut", waitFor: true);
       await tu.contextMenu(FM2.item1, "Create shortcut", waitFor: true);
       await tu.renameShortcuts([DAB], [], true, ensureItem: FM2.item1);
@@ -507,7 +507,7 @@ class OnpcAppSetup {
     if (radio) {
       final Pair<String, String> DAB = Pair<String, String>("Playback mode", "DAB");
       final Pair<String, String> FM = Pair<String, String>("2 - EnrgyBRE - 89.80 MHz", "ENERGY");
-      await tu.reopenTabs("SHORTCUTS", "MEDIA", workaroundOnMobil: true);
+      await tu.reopenTabs("SHORTCUTS", "MEDIA", iosWorkaround: true);
       await tu.findAndTap(() => find.text("DAB"), ensureAfter: () => find.text(DAB.item1));
       await tu.contextMenu(DAB.item1, "Create shortcut", waitFor: true);
       await tu.findAndTap(() => find.text("FM"), ensureAfter: () => find.text(FM.item1));

@@ -221,12 +221,14 @@ class OnpcGuiActions extends OnpcTestLog {
           widget.value.toString());
 
       final double totalWidth = tester.getSize(slider).width - (2 * ActivityDimens.progressBarRadius);
+      final double nudge = value > 0 ? 0.1 : (value < 0 ? -0.1 : 0.0);
+      final double targetValue = widget.value + value + nudge;
       final double start = totalWidth * (widget.value - widget.min) / (widget.max - widget.min);
-      final double end = totalWidth * (widget.value + value - widget.min) / (widget.max - widget.min);
-
+      final double end = totalWidth * (targetValue - widget.min) / (widget.max - widget.min);
       final zeroPoint = tester.getTopLeft(slider) +
           Offset(ActivityDimens.progressBarRadius + start, tester.getSize(slider).height / 2);
-      await tester.flingFrom(zeroPoint, Offset(end - start, 0), 80);
+      await tester.dragFrom(zeroPoint, Offset(end - start, 0));
+      await tester.pumpAndSettle();
       await stepDelayMs();
     }
   }
