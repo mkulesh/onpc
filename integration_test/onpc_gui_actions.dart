@@ -185,6 +185,28 @@ class OnpcGuiActions extends OnpcTestLog {
     }
   }
 
+    String findSliderCaption(String s) {
+    String? retValue;
+    final Finder list = find.byType(CustomProgressBar);
+    for (var element in list.evaluate()) {
+      final widget = element.widget;
+      if (widget is CustomProgressBar) {
+        final Finder slider = find.descendant(of: find.byWidget(widget), matching: find.byType(SfSlider));
+        expect(slider, findsOneWidget);
+        final Finder text = find.descendant(of: find.byWidget(widget), matching: find.byType(CustomTextLabel));
+        if (text.evaluate().isNotEmpty) {
+          final widget = text.evaluate().first.widget as CustomTextLabel;
+          if (widget.description.startsWith(s)) {
+            retValue = widget.description;
+            break;
+          }
+        }
+      }
+    }
+    assert(retValue != null);
+    return retValue!;
+  }
+
   Pair<Finder, Finder> findSliderByName(String s, {bool withButtons = false}) {
     Pair<Finder, Finder>? retValue;
     final Finder list = find.byType(CustomProgressBar);
@@ -210,24 +232,20 @@ class OnpcGuiActions extends OnpcTestLog {
     return retValue!;
   }
 
-  Future<void> slideByValue(Finder slider, double value) async {
+  Future<void> slideByValue(Finder slider, double value, { bool fling = false}) async {
     final widget = slider.evaluate().first.widget;
     if (widget is SfSlider) {
-      log("Move slider: min = " +
-          widget.min.toString() +
-          ", max = " +
-          widget.max.toString() +
-          ", value = " +
-          widget.value.toString());
-
       final double totalWidth = tester.getSize(slider).width - (2 * ActivityDimens.progressBarRadius);
-      final double nudge = value > 0 ? 0.1 : (value < 0 ? -0.1 : 0.0);
-      final double targetValue = widget.value + value + nudge;
+      final double targetValue = widget.value + value;
       final double start = totalWidth * (widget.value - widget.min) / (widget.max - widget.min);
       final double end = totalWidth * (targetValue - widget.min) / (widget.max - widget.min);
       final zeroPoint = tester.getTopLeft(slider) +
           Offset(ActivityDimens.progressBarRadius + start, tester.getSize(slider).height / 2);
-      await tester.dragFrom(zeroPoint, Offset(end - start, 0));
+      if (fling) {
+        await tester.flingFrom(zeroPoint, Offset(end - start, 0), 50);
+      } else {
+        await tester.dragFrom(zeroPoint, Offset(end - start, 0));
+      }
       await tester.pumpAndSettle();
       await stepDelayMs();
     }

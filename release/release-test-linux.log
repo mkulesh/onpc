@@ -1,4 +1,4 @@
-Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug 23 16:26:01 UTC 2026, app version 2.15.4, test date: 2026-12-21 12:53:53.157935
+Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug 23 16:26:01 UTC 2026, app version 2.15.4, test date: 2026-12-22 15:14:19.000932
 [START - Initial Search]
     Tap: widget with text "192.168.1.80:60128"
     Result: PASSED in 6 seconds
@@ -207,11 +207,13 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
         Tap: widget with widget matching predicate
         Tap: widget with widget matching predicate
         [START - Test slider: Main:]
-            Move slider: min = 1.0, max = 120.0, value = 120.0
-            Move slider: min = 1.0, max = 120.0, value = 55.0
-            Move slider: min = 1.0, max = 120.0, value = 1.0
+            Sliding down: Main: 27.5, new value = 275
+            Sliding down: Main: 0.5, new value = 5
+            Sliding up: Main: 30.0, new value = 300
             Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+            Button up: Main: 30.5, new value = 305
             Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+            Button down: Main: 30.0, new value = 300
         [END - Test slider: Main:]
         Tap: widget with text "OK"
     [END - Set maximum volume]
@@ -230,7 +232,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
             Tap: widget with text "Main"
         [END - Open driver menu: Main]
     [END - Rename zone[1] to To Onkyo]
-    Result: PASSED in 119 seconds
+    Result: PASSED in 127 seconds
 [END - Initial Setup of Denon AVR]
 [START - Building Favourites for Denon AVR]
     [START - Open tab: SHORTCUTS]
@@ -524,7 +526,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     [END - Open context menu: 5 - 93.80 MHz]
     Drag item: BOB! on DAB -> drag Offset(0.0, 300.0)
     Tap: widget with text "Deezer Classic Rock", delay = 5
-    Result: PASSED in 213 seconds
+    Result: PASSED in 212 seconds
 [END - Building Favourites for Denon AVR]
 [START - Initial Setup of Onkyo Box]
     [START - Save connection: My Onkyo Box/192.168.1.81]
@@ -627,16 +629,18 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
         Tap: widget with widget matching predicate
         Tap: widget with widget matching predicate
         [START - Test slider: Main:]
-            Move slider: min = 1.0, max = 35.0, value = 35.0
-            Move slider: min = 1.0, max = 35.0, value = 23.0
-            Move slider: min = 1.0, max = 35.0, value = 11.0
-            Move slider: min = 1.0, max = 35.0, value = 1.0
+            Sliding down: Main: 23, new value = 230
+            Sliding down: Main: 11, new value = 110
+            Sliding down: Main: 1, new value = 10
+            Sliding up: Main: 25, new value = 250
             Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+            Button up: Main: 26, new value = 260
             Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+            Button down: Main: 25, new value = 250
         [END - Test slider: Main:]
         Tap: widget with text "OK"
     [END - Set maximum volume]
-    Result: PASSED in 77 seconds
+    Result: PASSED in 86 seconds
 [END - Initial Setup of Onkyo Box]
 [START - Initial Setup of Onkyo Player]
     [START - Save connection: My Onkyo Player/192.168.1.80]
@@ -1014,7 +1018,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     [START - Open tab: LISTEN]
         Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
     [END - Open tab: LISTEN]
-    Result: PASSED in 240 seconds
+    Result: PASSED in 238 seconds
 [END - Building Favourites for Onkyo Player]
 [START - Set Onkyo RI devices]
     [START - Open tab: RI]
@@ -1087,8 +1091,6 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     Tap: widget with widget matching predicate, delay = 5
     Tap: widget with widget matching predicate, delay = 5
     Tap: widget with widget matching predicate, delay = 5
-    Move slider: min = 0.0, max = 324.0, value = 37.0
-    Move slider: min = 0.0, max = 324.0, value = 38.0
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
@@ -1182,7 +1184,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     Tap: widget with text "Track menu"
     Tap: widget with type "ListTile" that are ancestors of widget with text "Remove from My Playlists"
     Tap: widget with text "OK"
-    Result: PASSED in 67 seconds
+    Result: PASSED in 65 seconds
 [END - Onkyo: Play from Deezer]
 [START - Onkyo: Play from DAB]
     [START - Play shortcut: DAB]
@@ -1354,53 +1356,63 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
         Tap: widget with widget matching predicate
         Tap: widget with text "OK"
     [END - Ensure Audio/Video info]
-    Result: PASSED in 96 seconds
+    Result: PASSED in 95 seconds
 [END - Denon: Play from USB]
 [START - Denon: Audio Control for main zone]
     Tap: widget with widget matching predicate
     [START - Test slider: Master volume:]
-        Move slider: min = 0.0, max = 60.0, value = 16.0
-        Move slider: min = 0.0, max = 60.0, value = 7.0
-        Move slider: min = 0.0, max = 60.0, value = 0.0
+        Sliding down: Master volume: 3.5 (-76.5 dB), new value = 35
+        Sliding down: Master volume: 0.0 (-80.0 dB), new value = 0
+        Sliding up: Master volume: 8.0 (-72.0 dB), new value = 80
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Button up: Master volume: 8.5 (-71.5 dB), new value = 85
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        Button down: Master volume: 8.0 (-72.0 dB), new value = 80
     [END - Test slider: Master volume:]
     [START - Test slider: Bass:]
-        Move slider: min = 0.0, max = 12.0, value = 6.0
-        Move slider: min = 0.0, max = 12.0, value = 2.0
-        Move slider: min = 0.0, max = 12.0, value = 0.0
+        Sliding down: Bass: -4, new value = -40
+        Sliding down: Bass: -6, new value = -60
+        Sliding up: Bass: 0, new value = 0
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Button up: Bass: 1, new value = 10
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        Button down: Bass: 0, new value = 0
     [END - Test slider: Bass:]
     [START - Test slider: Treble:]
-        Move slider: min = 0.0, max = 12.0, value = 9.0
-        Move slider: min = 0.0, max = 12.0, value = 5.0
-        Move slider: min = 0.0, max = 12.0, value = 1.0
-        Move slider: min = 0.0, max = 12.0, value = 0.0
+        Sliding down: Treble: -1, new value = -10
+        Sliding down: Treble: -5, new value = -50
+        Sliding down: Treble: -6, new value = -60
+        Sliding up: Treble: 3, new value = 30
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Button up: Treble: 4, new value = 40
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        Button down: Treble: 3, new value = 30
     [END - Test slider: Treble:]
     [START - Test slider: Balance:]
-        Move slider: min = -12.0, max = 12.0, value = 0.0
-        Move slider: min = -12.0, max = 12.0, value = -4.0
-        Move slider: min = -12.0, max = 12.0, value = -8.0
-        Move slider: min = -12.0, max = 12.0, value = -11.0
-        Move slider: min = -12.0, max = 12.0, value = -12.0
+        Sliding down: Balance: -4, new value = -40
+        Sliding down: Balance: -7, new value = -70
+        Sliding down: Balance: -10, new value = -100
+        Sliding down: Balance: -12, new value = -120
+        Sliding up: Balance: 0, new value = 0
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Button up: Balance: 1, new value = 10
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        Button down: Balance: 0, new value = 0
     [END - Test slider: Balance:]
     Tap: widget with widget matching predicate
     [START - Test slider: Main:]
-        Move slider: min = 0.0, max = 60.0, value = 16.0
-        Move slider: min = 0.0, max = 60.0, value = 7.0
-        Move slider: min = 0.0, max = 60.0, value = 0.0
+        Sliding down: Main: 4.0 (-76.0 dB), new value = 40
+        Sliding down: Main: 0.0 (-80.0 dB), new value = 0
+        Sliding up: Main: 8.0 (-72.0 dB), new value = 80
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Button up: Main: 8.5 (-71.5 dB), new value = 85
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        Button down: Main: 8.0 (-72.0 dB), new value = 80
     [END - Test slider: Main:]
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
     Tap: widget with text "OK"
-    Result: PASSED in 34 seconds
+    Result: PASSED in 62 seconds
 [END - Denon: Audio Control for main zone]
 [START - Denon: Play from Queue]
     [START - Open tab: MEDIA]
@@ -1479,7 +1491,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
         Tap: widget with widget matching predicate
         Tap: widget with type "ListTile" that are ancestors of widget with text "Favorite", delay = 0
     [END - Navigate to media]
-    Result: PASSED in 30 seconds
+    Result: PASSED in 31 seconds
 [END - Denon: Test HEOS favorites]
 [START - Denon: Play from Deezer]
     [START - Open tab: LISTEN]
@@ -1535,7 +1547,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     [END - Open context menu: Muse]
     Initial number of items: 7
     Final number of items: 3
-    Result: PASSED in 35 seconds
+    Result: PASSED in 34 seconds
 [END - Denon: Hide empty items]
 [START - Denon: Change listening modes]
     [START - Change listening mode]
@@ -1585,7 +1597,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
         Tap: widget with widget matching predicate
         Tap: widget with widget matching predicate
     [END - Change listening mode]
-    Result: PASSED in 45 seconds
+    Result: PASSED in 44 seconds
 [END - Denon: Change listening modes]
 [START - Denon: Play from DAB]
     [START - Play shortcut: BOB! on DAB]
@@ -1652,7 +1664,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     [END - Open context menu: Super-Bright]
     Tap: widget with widget matching predicate
     Tap: widget with text "OK"
-    Result: PASSED in 43 seconds
+    Result: PASSED in 42 seconds
 [END - Denon: Device settings]
 [START - Denon: All zone stereo]
     [START - Open tab: LISTEN]
@@ -1666,6 +1678,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     [START - Open tab: MEDIA]
         Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
     [END - Open tab: MEDIA]
+    Tap: widget with text "TUNER", delay = 5
     Tap: widget with text "NET"
     [START - Navigate to media]
         Path: [_MEDIA_LIST_TOP_LAYER, Local Music]
@@ -1690,34 +1703,40 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     Tap: widget with text "Metallica"
     Tap: widget with widget matching predicate
     [START - Test slider: Balance:]
-        Move slider: min = -12.0, max = 12.0, value = 0.0
-        Move slider: min = -12.0, max = 12.0, value = -4.0
-        Move slider: min = -12.0, max = 12.0, value = -8.0
-        Move slider: min = -12.0, max = 12.0, value = -11.0
-        Move slider: min = -12.0, max = 12.0, value = -12.0
+        Sliding down: Balance: -4, new value = -40
+        Sliding down: Balance: -7, new value = -70
+        Sliding down: Balance: -10, new value = -100
+        Sliding down: Balance: -12, new value = -120
+        Sliding up: Balance: 0, new value = 0
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Button up: Balance: 1, new value = 10
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        Button down: Balance: 0, new value = 0
     [END - Test slider: Balance:]
     Tap: widget with widget matching predicate
     [START - Test slider: Main:]
-        Move slider: min = 0.0, max = 60.0, value = 16.0
-        Move slider: min = 0.0, max = 60.0, value = 7.0
-        Move slider: min = 0.0, max = 60.0, value = 0.0
+        Sliding down: Main: 4.0 (-76.0 dB), new value = 40
+        Sliding down: Main: 0.0 (-80.0 dB), new value = 0
+        Sliding up: Main: 8.0 (-72.0 dB), new value = 80
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Button up: Main: 8.5 (-71.5 dB), new value = 85
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        Button down: Main: 8.0 (-72.0 dB), new value = 80
     [END - Test slider: Main:]
     [START - Test slider: To Onkyo:]
-        Move slider: min = 0.0, max = 60.0, value = 50.0
-        Move slider: min = 0.0, max = 60.0, value = 28.0
-        Move slider: min = 0.0, max = 60.0, value = 7.0
-        Move slider: min = 0.0, max = 60.0, value = 0.0
+        Sliding down: To Onkyo: 27 (-53.0 dB), new value = 270
+        Sliding down: To Onkyo: 7 (-73.0 dB), new value = 70
+        Sliding down: To Onkyo: 0 (-80.0 dB), new value = 0
+        Sliding up: To Onkyo: 49 (-31.0 dB), new value = 490
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Button up: To Onkyo: 50 (-30.0 dB), new value = 500
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        Button down: To Onkyo: 49 (-31.0 dB), new value = 490
     [END - Test slider: To Onkyo:]
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
     Tap: widget with text "OK"
-    Result: PASSED in 57 seconds
+    Result: PASSED in 69 seconds
 [END - Denon: All zone stereo]
 [START - Denon: Create playlist]
     [START - Open tab: MEDIA]
@@ -1782,11 +1801,11 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
         Tap: widget with widget matching predicate
         Tap: widget with type "ListTile" that are ancestors of widget with text "Play List", delay = 0
     [END - Navigate to media]
-    Result: PASSED in 55 seconds
+    Result: PASSED in 54 seconds
 [END - Denon: Create playlist]
 [START - Summary]
     Executed 30 procedures
-    Total duration: 26 minutes
+    Total duration: 27 minutes
     PASSED: 30
     FAILED: []
 [END - Summary]

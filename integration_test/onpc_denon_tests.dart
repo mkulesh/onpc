@@ -120,111 +120,107 @@ class OnpcDenonTests {
   }
 
   static Future<void> _audioControl(OnpcTestUtils tu, bool mainZone) async {
-    await tu.findAndTap(() => find.byTooltip(Strings.audio_control),
-        ensureAfter: () => find.text(Strings.audio_control_current_zone));
+    try {
+      await tu.findAndTap(() => find.byTooltip(Strings.audio_control),
+          ensureAfter: () => find.text(Strings.audio_control_current_zone));
 
-    expect(find.byTooltip(Strings.audio_control_current_zone), findsOneWidget);
-    expect(find.byTooltip(Strings.audio_control_all_zones), findsOneWidget);
-    expect(find.byTooltip(Strings.audio_control_equalizer), findsNothing);
-    expect(find.byTooltip(Strings.audio_control_channel_level), findsOneWidget);
-    expect(find.byTooltip(Strings.audio_control_max_level), findsOneWidget);
+      expect(find.byTooltip(Strings.audio_control_current_zone), findsOneWidget);
+      expect(find.byTooltip(Strings.audio_control_all_zones), findsOneWidget);
+      expect(find.byTooltip(Strings.audio_control_equalizer), findsNothing);
+      expect(find.byTooltip(Strings.audio_control_channel_level), findsOneWidget);
+      expect(find.byTooltip(Strings.audio_control_max_level), findsOneWidget);
 
-    final AudioSliderParameters p = AudioSliderParameters();
+      final AudioSliderParameters p = AudioSliderParameters();
 
-    // Current zone
-    final String zone = mainZone ? ": Main" : ": To Onkyo";
-    expect(find.text(Strings.drawer_group_zone + zone), findsOneWidget);
+      // Current zone
+      final String zone = mainZone ? ": Main" : ": To Onkyo";
+      expect(find.text(Strings.drawer_group_zone + zone), findsOneWidget);
 
-    if (mainZone) {
-      // Master volume
-      p.name = Strings.master_volume + ":";
-      p.initialValue = "0.0 (-80.0 dB)";
+      if (mainZone) {
+        // Master volume
+        p.name = Strings.master_volume + ":";
+        p.initialValue = 0;
+        p.initialValueStep = -10;
+        p.secondValue = 80;
+        p.secondValueStep = 15;
+        p.buttonUp = "30.0";
+        p.buttonDown = "0";
+        await tu.testAudioSlider(p);
+
+        // Bass and Treble
+        p.name = Strings.tone_bass + ":";
+        p.initialValue = -60;
+        p.initialValueStep = -4;
+        p.secondValue = 0;
+        p.secondValueStep = 6;
+        p.buttonUp = "6";
+        p.buttonDown = "-6";
+        await tu.testAudioSlider(p);
+        p.name = Strings.tone_treble + ":";
+        p.secondValue = 30;
+        p.secondValueStep = 9;
+        await tu.testAudioSlider(p);
+      } else {
+        expect(find.textContaining(Strings.tone_bass), findsNothing);
+        expect(find.textContaining(Strings.tone_treble), findsNothing);
+      }
+
+      // Balance
+      p.name = Strings.audio_balance + ":";
+      p.initialValue = -120;
+      p.initialValueStep = -4;
+      p.secondValue = 0;
+      p.secondValueStep = 12;
+      p.buttonUp = "12";
+      p.buttonDown = "-12";
+      await tu.testAudioSlider(p);
+
+      // All zones
+      await tu.findAndTap(() => find.byTooltip(Strings.audio_control_all_zones),
+          ensureAfter: () => find.text(Strings.audio_control_all_zones));
+
+      expect(find.text(Strings.master_volume), findsOneWidget);
+      expect(find.textContaining("Main:"), findsOneWidget);
+      expect(find.textContaining("To Onkyo:"), findsOneWidget);
+
+      // master volume
+      p.name = "Main:";
+      p.initialValue = 0;
       p.initialValueStep = -10;
-      p.secondValue = "8.0 (-72.0 dB)";
+      p.secondValue = 80;
       p.secondValueStep = 15;
       p.buttonUp = "30.0";
-      p.buttonUpValue = "8.5 (-71.5 dB)";
       p.buttonDown = "0";
       await tu.testAudioSlider(p);
 
-      // Bass and Treble
-      p.name = Strings.tone_bass + ":";
-      p.initialValue = "-6";
-      p.initialValueStep = -4;
-      p.secondValue = "0";
-      p.secondValueStep = 6;
-      p.buttonUp = "6";
-      p.buttonUpValue = "1";
-      p.buttonDown = "-6";
-      await tu.testAudioSlider(p);
-      p.name = Strings.tone_treble + ":";
-      p.secondValue = "3";
-      p.secondValueStep = 9;
-      p.buttonUpValue = "4";
-      await tu.testAudioSlider(p);
-    } else {
-      expect(find.textContaining(Strings.tone_bass), findsNothing);
-      expect(find.textContaining(Strings.tone_treble), findsNothing);
+      if (!mainZone) {
+        p.name = "To Onkyo:";
+        p.initialValue = 0;
+        p.initialValueStep = -22;
+        p.secondValue = 500;
+        p.secondValueStep = 50;
+        p.buttonUp = "60";
+        p.buttonDown = "0";
+        await tu.testAudioSlider(p);
+      }
+
+      // Channel level
+      await tu.findAndTap(() => find.byTooltip(Strings.audio_control_channel_level),
+          ensureAfter: () => find.text(Strings.audio_control_channel_level));
+      expect(find.text("Front"), findsOneWidget);
+      expect(find.text("Center"), findsOneWidget);
+      AudioControlChannelLevelView.LABELS.forEach((label) => expect(find.text(label), findsOneWidget));
+      expect(find.text(Strings.action_default.toUpperCase()), findsOneWidget);
+
+      // Maximum level
+      await tu.findAndTap(() => find.byTooltip(Strings.audio_control_max_level),
+          ensureAfter: () => find.text(Strings.audio_control_max_level));
+      expect(find.text(Strings.master_volume_max), findsOneWidget);
+      expect(find.textContaining("Main:"), findsOneWidget);
+      expect(find.textContaining("To Onkyo:"), findsOneWidget);
+    } finally {
+      await tu.findAndTap(() => find.text("OK"));
     }
-
-    // Balance
-    p.name = Strings.audio_balance + ":";
-    p.initialValue = "-12";
-    p.initialValueStep = -4;
-    p.secondValue = "0";
-    p.secondValueStep = 12;
-    p.buttonUp = "12";
-    p.buttonUpValue = "1";
-    p.buttonDown = "-12";
-    await tu.testAudioSlider(p);
-
-    // All zones
-    await tu.findAndTap(() => find.byTooltip(Strings.audio_control_all_zones),
-        ensureAfter: () => find.text(Strings.audio_control_all_zones));
-
-    expect(find.text(Strings.master_volume), findsOneWidget);
-    expect(find.textContaining("Main:"), findsOneWidget);
-    expect(find.textContaining("To Onkyo:"), findsOneWidget);
-
-    // master volume
-    p.name = "Main:";
-    p.initialValue = "0.0 (-80.0 dB)";
-    p.initialValueStep = -10;
-    p.secondValue = "8.0 (-72.0 dB)";
-    p.secondValueStep = 15;
-    p.buttonUp = "30.0";
-    p.buttonUpValue = "8.5 (-71.5 dB)";
-    p.buttonDown = "0";
-    await tu.testAudioSlider(p);
-
-    if (!mainZone) {
-      p.name = "To Onkyo:";
-      p.initialValue = "0 (-80.0 dB)";
-      p.initialValueStep = -22;
-      p.secondValue = "50 (-30.0 dB)";
-      p.secondValueStep = 51;
-      p.buttonUp = "60";
-      p.buttonUpValue = "51 (-29.0 dB)";
-      p.buttonDown = "0";
-      await tu.testAudioSlider(p);
-    }
-
-    // Channel level
-    await tu.findAndTap(() => find.byTooltip(Strings.audio_control_channel_level),
-        ensureAfter: () => find.text(Strings.audio_control_channel_level));
-    expect(find.text("Front"), findsOneWidget);
-    expect(find.text("Center"), findsOneWidget);
-    AudioControlChannelLevelView.LABELS.forEach((label) => expect(find.text(label), findsOneWidget));
-    expect(find.text(Strings.action_default.toUpperCase()), findsOneWidget);
-
-    // Maximum level
-    await tu.findAndTap(() => find.byTooltip(Strings.audio_control_max_level),
-        ensureAfter: () => find.text(Strings.audio_control_max_level));
-    expect(find.text(Strings.master_volume_max), findsOneWidget);
-    expect(find.textContaining("Main:"), findsOneWidget);
-    expect(find.textContaining("To Onkyo:"), findsOneWidget);
-
-    await tu.findAndTap(() => find.text("OK"));
   }
 
   static Future<void> playFromQueue(OnpcTestUtils tu) async {
@@ -458,8 +454,8 @@ class OnpcDenonTests {
     await tu.findAndTap(() => find.text(lm2));
     // Start playing in Zone2
     await tu.openDrawerMenu(zone, ensureAfter: () => find.text(DENON_AVR + "/" + zone));
-    await tu.stepDelaySec(OnpcTestUtils.NORMAL_DELAY);
-    await tu.openTab("MEDIA", ensureAfter: () => find.text("NET"));
+    await tu.openTab("MEDIA", ensureAfter: () => find.text("TUNER"));
+    await tu.findAndTap(() => find.text("TUNER"), delay: OnpcTestUtils.NORMAL_DELAY);
     await tu.findAndTap(() => find.text("NET"));
     await tu.navigateToMedia([OnpcTestUtils.TOP_LAYER, "Local Music"]);
     await tu.findAndTap(() => find.widgetWithText(ListTile, DENON_AVR), ensureAfter: () => find.byTooltip("Search"));

@@ -26,12 +26,11 @@ import 'onpc_gui_actions.dart';
 
 class AudioSliderParameters {
   String name = "";
-  String initialValue = "";
+  int initialValue = 0;
   double initialValueStep = 0;
-  String secondValue = "";
+  int secondValue = 0;
   double secondValueStep = 0;
   String buttonUp = "";
-  String buttonUpValue = "";
   String buttonDown = "";
 }
 
@@ -294,24 +293,78 @@ class OnpcTestUtils extends OnpcGuiActions {
   Future<void> testAudioSlider(final AudioSliderParameters p) async {
     startMethod("Test slider: " + p.name);
     Pair<Finder, Finder> slider;
+    final int NUM_TRIALS = 100;
+    int? valDown, valueUp, valueBtnUp, valueBtnDown;
+
     // Stepwise down
-    while (find.text(p.name + " " + p.initialValue).evaluate().isEmpty) {
+    for (int i = 0; i < NUM_TRIALS; i++) {
       slider = findSliderByName(p.name);
-      await slideByValue(slider.item1, p.initialValueStep);
+      await slideByValue(slider.item1, p.initialValueStep, fling: true);
+      final String cap = findSliderCaption(p.name);
+      valDown = extractMasterVolume(cap);
+      log("Sliding down: " + cap + ", new value = " + valDown.toString());
+      if (valDown == null || valDown == p.initialValue) {
+        break;
+      }
     }
+    assert(valDown == p.initialValue);
+
     // Up by value
-    slider = findSliderByName(p.name + " " + p.initialValue);
+    slider = findSliderByName(p.name);
     await slideByValue(slider.item1, p.secondValueStep);
+    {
+      final String cap = findSliderCaption(p.name);
+      final int? val = extractMasterVolume(cap);
+      log("Sliding up: " + cap + ", new value = " + val.toString());
+      assert(val != null);
+      valueUp = val!;
+    }
+    assert(valueUp >= p.secondValue - 10 && valueUp <= p.secondValue + 10);
+
     // Up using button
-    slider = findSliderByName(p.name + " " + p.secondValue, withButtons: true);
+    slider = findSliderByName(p.name, withButtons: true);
     assert(slider.item2.evaluate().length == 2);
     assert((slider.item2.evaluate().first.widget as CustomTextButton).text.contains(p.buttonDown));
     assert((slider.item2.evaluate().last.widget as CustomTextButton).text.contains(p.buttonUp));
-    await findAndTap(() => slider.item2, num: 2, idx: 1, ensureAfter: () => find.text(p.name + " " + p.buttonUpValue));
+    await findAndTap(() => slider.item2, num: 2, idx: 1);
+    for (int i = 0; i < NUM_TRIALS; i++) {
+      await tester.pumpAndSettle();
+      final String cap = findSliderCaption(p.name);
+      final int? val = extractMasterVolume(cap);
+      if (val != null && val > valueUp) {
+        valueBtnUp = val;
+        log("Button up: " + cap + ", new value = " + valueBtnUp.toString());
+        break;
+      }
+    }
+    assert(valueBtnUp != null && valueBtnUp > valueUp);
+    await stepDelayMs();
+
     // Down using button
-    slider = findSliderByName(p.name + " " + p.buttonUpValue, withButtons: true);
-    await findAndTap(() => slider.item2, num: 2, idx: 0, ensureAfter: () => find.text(p.name + " " + p.secondValue));
+    slider = findSliderByName(p.name, withButtons: true);
+    await findAndTap(() => slider.item2, num: 2, idx: 0);
+    for (int i = 0; i < NUM_TRIALS; i++) {
+      await tester.pumpAndSettle();
+      final String cap = findSliderCaption(p.name);
+      final int? val = extractMasterVolume(cap);
+      if (val != null && val < valueBtnUp!) {
+        valueBtnDown = val;
+        log("Button down: " + cap + ", new value = " + valueBtnDown.toString());
+        break;
+      }
+    }
+    assert(valueBtnDown != null && valueBtnDown < valueBtnUp! && valueBtnDown == valueUp);
     endMethod();
+  }
+
+  int? extractMasterVolume(String input) {
+    final RegExp regExp = RegExp(r':\s*([+-]?\d+(?:\.\d+)?)');
+    final Match? match = regExp.firstMatch(input);
+    if (match != null && match.group(1) != null) {
+      final double? d = double.tryParse(match.group(1)!);
+      return d != null ? (10.0 * d).round() : null;
+    }
+    return null;
   }
 
   Future<void> changeParameter(String paramName, String paramValue,

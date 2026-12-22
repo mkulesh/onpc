@@ -141,12 +141,11 @@ class OnpcAppSetup {
     ]);
     final AudioSliderParameters p = AudioSliderParameters();
     p.name = "Main:";
-    p.initialValue = "0.5";
+    p.initialValue = 5;
     p.initialValueStep = -65;
-    p.secondValue = "30.0";
+    p.secondValue = 300;
     p.secondValueStep = 59;
     p.buttonUp = "60.0";
-    p.buttonUpValue = "30.5";
     p.buttonDown = "1";
     await tu.setMaxVolume(p);
     await tu.renameZone(1, "To Onkyo");
@@ -326,12 +325,11 @@ class OnpcAppSetup {
     ]);
     final AudioSliderParameters p = AudioSliderParameters();
     p.name = "Main:";
-    p.initialValue = "1";
+    p.initialValue = 10;
     p.initialValueStep = -12;
-    p.secondValue = "25";
+    p.secondValue = 250;
     p.secondValueStep = 24;
     p.buttonUp = "35";
-    p.buttonUpValue = "26";
     p.buttonDown = "1";
     await tu.setMaxVolume(p);
   }
