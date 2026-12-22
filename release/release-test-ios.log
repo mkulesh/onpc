@@ -1,8 +1,8 @@
 00:00 +0: loading /Users/family/work/android/solutions/onkyoControl/onpc-flutter/integration_test/test_session.dart
-Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 2026-12-20 10:49:25.297281
+Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 2026-12-22 17:08:29.593707
 [START - Initial Search]
     Tap: widget with text "192.168.1.80:60128"
-    Result: PASSED in 7 seconds
+    Result: PASSED in 4 seconds
 [END - Initial Search]
 [START - Change Basic Settings]
     [START - Open driver menu: Settings]
@@ -68,7 +68,6 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Setting text: "My Denon AVR", number of fields = 3, field index = 2
         Tap: widget with text "OK", delay = 5
     [END - Save connection: My Denon AVR/192.168.1.82]
-    Tap: widget with widget matching predicate
     [START - Change inputs]
         [START - Open settings: Input selectors]
             [START - Open driver menu: Settings]
@@ -202,11 +201,13 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Tap: widget with widget matching predicate
         Tap: widget with widget matching predicate
         [START - Test slider: Main:]
-            Move slider: min = 1.0, max = 120.0, value = 120.0
-            Move slider: min = 1.0, max = 120.0, value = 55.0
-            Move slider: min = 1.0, max = 120.0, value = 1.0
+            Sliding down: Main: 27.5, new value = 275
+            Sliding down: Main: 0.5, new value = 5
+            Sliding up: Main: 30.0, new value = 300
             Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+            Button up: Main: 30.5, new value = 305
             Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+            Button down: Main: 30.0, new value = 300
         [END - Test slider: Main:]
         Tap: widget with text "OK"
     [END - Set maximum volume]
@@ -225,7 +226,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
             Tap: widget with text "Main"
         [END - Open driver menu: Main]
     [END - Rename zone[1] to To Onkyo]
-    Result: PASSED in 158 seconds
+    Result: PASSED in 162 seconds
 [END - Initial Setup of Denon AVR]
 [START - Building Favourites for Denon AVR]
     [START - Open tab: SHORTCUTS]
@@ -519,7 +520,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [END - Open context menu: 5 - 93.80 MHz]
     Drag item: BOB! on DAB -> drag Offset(0.0, 300.0)
     Tap: widget with text "Deezer Classic Rock", delay = 5
-    Result: PASSED in 238 seconds
+    Result: PASSED in 236 seconds
 [END - Building Favourites for Denon AVR]
 [START - Initial Setup of Onkyo Box]
     [START - Save connection: My Onkyo Box/192.168.1.81]
@@ -533,7 +534,6 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Setting text: "My Onkyo Box", number of fields = 3, field index = 2
         Tap: widget with text "OK", delay = 5
     [END - Save connection: My Onkyo Box/192.168.1.81]
-    Tap: widget with widget matching predicate
     [START - Change services]
         [START - Open settings: Network services]
             [START - Open driver menu: Settings]
@@ -622,16 +622,18 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Tap: widget with widget matching predicate
         Tap: widget with widget matching predicate
         [START - Test slider: Main:]
-            Move slider: min = 1.0, max = 35.0, value = 35.0
-            Move slider: min = 1.0, max = 35.0, value = 23.0
-            Move slider: min = 1.0, max = 35.0, value = 11.0
-            Move slider: min = 1.0, max = 35.0, value = 1.0
+            Sliding down: Main: 23, new value = 230
+            Sliding down: Main: 11, new value = 110
+            Sliding down: Main: 1, new value = 10
+            Sliding up: Main: 25, new value = 250
             Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+            Button up: Main: 26, new value = 260
             Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+            Button down: Main: 25, new value = 250
         [END - Test slider: Main:]
         Tap: widget with text "OK"
     [END - Set maximum volume]
-    Result: PASSED in 91 seconds
+    Result: PASSED in 98 seconds
 [END - Initial Setup of Onkyo Box]
 [START - Initial Setup of Onkyo Player]
     [START - Save connection: My Onkyo Player/192.168.1.80]
@@ -645,7 +647,6 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Setting text: "My Onkyo Player", number of fields = 3, field index = 2
         Tap: widget with text "OK", delay = 5
     [END - Save connection: My Onkyo Player/192.168.1.80]
-    Tap: widget with widget matching predicate
     [START - Change inputs]
         [START - Open settings: Input selectors]
             [START - Open driver menu: Settings]
@@ -747,7 +748,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Open previous screen
         Open previous screen
     [END - Change listening modes]
-    Result: PASSED in 92 seconds
+    Result: PASSED in 95 seconds
 [END - Initial Setup of Onkyo Player]
 [START - Building Favourites for Onkyo Player]
     [START - Open tab: SHORTCUTS]
@@ -1010,7 +1011,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [START - Open tab: LISTEN]
         Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
     [END - Open tab: LISTEN]
-    Result: PASSED in 267 seconds
+    Result: PASSED in 258 seconds
 [END - Building Favourites for Onkyo Player]
 [START - Set Onkyo RI devices]
     Result: PASSED in 0 seconds
@@ -1068,8 +1069,6 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     Tap: widget with widget matching predicate, delay = 5
     Tap: widget with widget matching predicate, delay = 5
     Tap: widget with widget matching predicate, delay = 5
-    Move slider: min = 0.0, max = 324.0, value = 39.0
-    Move slider: min = 0.0, max = 324.0, value = 161.0
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
@@ -1086,7 +1085,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Tap: widget with widget matching predicate
         Tap: widget with text "OK"
     [END - Ensure Audio/Video info]
-    Result: PASSED in 74 seconds
+    Result: PASSED in 69 seconds
 [END - Onkyo: Play from USB]
 [START - Onkyo: Play from Queue]
     [START - Open tab: MEDIA]
@@ -1112,7 +1111,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Tap: widget with text "Remove all"
     [END - Open context menu: 07-Dogs On Leads.flac]
     Tap: widget with text "Play Queue | items: 0"
-    Result: PASSED in 51 seconds
+    Result: PASSED in 50 seconds
 [END - Onkyo: Play from Queue]
 [START - Onkyo: Play from Deezer]
     [START - Play shortcut: В.Высоцкий]
@@ -1163,7 +1162,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     Tap: widget with text "Track menu"
     Tap: widget with type "ListTile" that are ancestors of widget with text "Remove from My Playlists"
     Tap: widget with text "OK"
-    Result: PASSED in 66 seconds
+    Result: PASSED in 67 seconds
 [END - Onkyo: Play from Deezer]
 [START - Onkyo: Play from DAB]
     [START - Play shortcut: DAB]
@@ -1335,53 +1334,63 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Tap: widget with widget matching predicate
         Tap: widget with text "OK"
     [END - Ensure Audio/Video info]
-    Result: PASSED in 101 seconds
+    Result: PASSED in 102 seconds
 [END - Denon: Play from USB]
 [START - Denon: Audio Control for main zone]
     Tap: widget with widget matching predicate
     [START - Test slider: Master volume:]
-        Move slider: min = 0.0, max = 60.0, value = 15.0
-        Move slider: min = 0.0, max = 60.0, value = 7.0
-        Move slider: min = 0.0, max = 60.0, value = 0.0
+        Sliding down: Master volume: 4.0 (-76.0 dB), new value = 40
+        Sliding down: Master volume: 0.0 (-80.0 dB), new value = 0
+        Sliding up: Master volume: 8.0 (-72.0 dB), new value = 80
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Button up: Master volume: 8.5 (-71.5 dB), new value = 85
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        Button down: Master volume: 8.0 (-72.0 dB), new value = 80
     [END - Test slider: Master volume:]
     [START - Test slider: Bass:]
-        Move slider: min = 0.0, max = 12.0, value = 6.0
-        Move slider: min = 0.0, max = 12.0, value = 2.0
-        Move slider: min = 0.0, max = 12.0, value = 0.0
+        Sliding down: Bass: -4, new value = -40
+        Sliding down: Bass: -6, new value = -60
+        Sliding up: Bass: 0, new value = 0
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Button up: Bass: 1, new value = 10
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        Button down: Bass: 0, new value = 0
     [END - Test slider: Bass:]
     [START - Test slider: Treble:]
-        Move slider: min = 0.0, max = 12.0, value = 9.0
-        Move slider: min = 0.0, max = 12.0, value = 5.0
-        Move slider: min = 0.0, max = 12.0, value = 1.0
-        Move slider: min = 0.0, max = 12.0, value = 0.0
+        Sliding down: Treble: -1, new value = -10
+        Sliding down: Treble: -5, new value = -50
+        Sliding down: Treble: -6, new value = -60
+        Sliding up: Treble: 3, new value = 30
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Button up: Treble: 4, new value = 40
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        Button down: Treble: 3, new value = 30
     [END - Test slider: Treble:]
     [START - Test slider: Balance:]
-        Move slider: min = -12.0, max = 12.0, value = 0.0
-        Move slider: min = -12.0, max = 12.0, value = -4.0
-        Move slider: min = -12.0, max = 12.0, value = -7.0
-        Move slider: min = -12.0, max = 12.0, value = -10.0
-        Move slider: min = -12.0, max = 12.0, value = -12.0
+        Sliding down: Balance: -4, new value = -40
+        Sliding down: Balance: -7, new value = -70
+        Sliding down: Balance: -10, new value = -100
+        Sliding down: Balance: -12, new value = -120
+        Sliding up: Balance: 0, new value = 0
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Button up: Balance: 1, new value = 10
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        Button down: Balance: 0, new value = 0
     [END - Test slider: Balance:]
     Tap: widget with widget matching predicate
     [START - Test slider: Main:]
-        Move slider: min = 0.0, max = 60.0, value = 16.0
-        Move slider: min = 0.0, max = 60.0, value = 8.0
-        Move slider: min = 0.0, max = 60.0, value = 0.0
+        Sliding down: Main: 4.0 (-76.0 dB), new value = 40
+        Sliding down: Main: 0.0 (-80.0 dB), new value = 0
+        Sliding up: Main: 8.0 (-72.0 dB), new value = 80
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Button up: Main: 8.5 (-71.5 dB), new value = 85
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        Button down: Main: 8.0 (-72.0 dB), new value = 80
     [END - Test slider: Main:]
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
     Tap: widget with text "OK"
-    Result: PASSED in 57 seconds
+    Result: PASSED in 66 seconds
 [END - Denon: Audio Control for main zone]
 [START - Denon: Play from Queue]
     [START - Open tab: MEDIA]
@@ -1460,7 +1469,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Tap: widget with widget matching predicate
         Tap: widget with type "ListTile" that are ancestors of widget with text "Favorite", delay = 0
     [END - Navigate to media]
-    Result: PASSED in 32 seconds
+    Result: PASSED in 31 seconds
 [END - Denon: Test HEOS favorites]
 [START - Denon: Play from Deezer]
     [START - Open tab: LISTEN]
@@ -1485,7 +1494,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Tap: widget with widget matching predicate
         Tap: widget with text "OK"
     [END - Ensure Audio/Video info]
-    Result: PASSED in 25 seconds
+    Result: PASSED in 22 seconds
 [END - Denon: Play from Deezer]
 [START - Denon: Hide empty items]
     [START - Open tab: MEDIA]
@@ -1511,12 +1520,12 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     Tap: widget with widget matching predicate
     Setting text: "Muse", number of fields = 1, field index = 0
     [START - Open context menu: Muse]
-        Tap: 6 widgets with text "Muse", index 4, long press
+        Tap: 5 widgets with text "Muse", index 3, long press
         Tap: widget with text "Hide empty items"
     [END - Open context menu: Muse]
-    Initial number of items: 5
+    Initial number of items: 4
     Final number of items: 3
-    Result: PASSED in 41 seconds
+    Result: PASSED in 38 seconds
 [END - Denon: Hide empty items]
 [START - Denon: Change listening modes]
     [START - Change listening mode]
@@ -1573,7 +1582,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         [START - Open tab: SHORTCUTS]
             Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
         [END - Open tab: SHORTCUTS]
-        Ensure item in list: ENERGY on FM
+        Ensure item in list: BOB! on DAB
         Tap: widget with text "BOB! on DAB"
         Ensure item in list: List top
         Waiting "BOB!" is playing...
@@ -1647,6 +1656,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     [START - Open tab: MEDIA]
         Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
     [END - Open tab: MEDIA]
+    Tap: widget with text "TUNER", delay = 5
     Tap: widget with text "NET"
     [START - Navigate to media]
         Path: [_MEDIA_LIST_TOP_LAYER, Local Music]
@@ -1671,29 +1681,35 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
     Tap: widget with text "Metallica"
     Tap: widget with widget matching predicate
     [START - Test slider: Balance:]
-        Move slider: min = -12.0, max = 12.0, value = 0.0
-        Move slider: min = -12.0, max = 12.0, value = -4.0
-        Move slider: min = -12.0, max = 12.0, value = -7.0
-        Move slider: min = -12.0, max = 12.0, value = -10.0
-        Move slider: min = -12.0, max = 12.0, value = -12.0
+        Sliding down: Balance: -4, new value = -40
+        Sliding down: Balance: -7, new value = -70
+        Sliding down: Balance: -10, new value = -100
+        Sliding down: Balance: -12, new value = -120
+        Sliding up: Balance: 0, new value = 0
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Button up: Balance: 1, new value = 10
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        Button down: Balance: 0, new value = 0
     [END - Test slider: Balance:]
     Tap: widget with widget matching predicate
     [START - Test slider: Main:]
-        Move slider: min = 0.0, max = 60.0, value = 16.0
-        Move slider: min = 0.0, max = 60.0, value = 8.0
-        Move slider: min = 0.0, max = 60.0, value = 0.0
+        Sliding down: Main: 4.0 (-76.0 dB), new value = 40
+        Sliding down: Main: 0.0 (-80.0 dB), new value = 0
+        Sliding up: Main: 8.0 (-72.0 dB), new value = 80
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Button up: Main: 8.5 (-71.5 dB), new value = 85
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        Button down: Main: 8.0 (-72.0 dB), new value = 80
     [END - Test slider: Main:]
     [START - Test slider: To Onkyo:]
-        Move slider: min = 0.0, max = 60.0, value = 50.0
-        Move slider: min = 0.0, max = 60.0, value = 28.0
-        Move slider: min = 0.0, max = 60.0, value = 8.0
-        Move slider: min = 0.0, max = 60.0, value = 0.0
+        Sliding down: To Onkyo: 27 (-53.0 dB), new value = 270
+        Sliding down: To Onkyo: 7 (-73.0 dB), new value = 70
+        Sliding down: To Onkyo: 0 (-80.0 dB), new value = 0
+        Sliding up: To Onkyo: 49 (-31.0 dB), new value = 490
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 1
+        Button up: To Onkyo: 50 (-30.0 dB), new value = 500
         Tap: 2 widgets with type "CustomTextButton" descending from widgets with the given widget (CustomProgressBar), index 0
+        Button down: To Onkyo: 49 (-31.0 dB), new value = 490
     [END - Test slider: To Onkyo:]
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
@@ -1763,7 +1779,7 @@ Test platform: ios/Version 27.2 (Build 24B8117), app version 2.15.4, test date: 
         Tap: widget with widget matching predicate
         Tap: widget with type "ListTile" that are ancestors of widget with text "Play List", delay = 0
     [END - Navigate to media]
-    Result: PASSED in 60 seconds
+    Result: PASSED in 59 seconds
 [END - Denon: Create playlist]
 [START - Summary]
     Executed 30 procedures
