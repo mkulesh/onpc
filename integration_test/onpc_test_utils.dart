@@ -167,7 +167,7 @@ class OnpcTestUtils extends OnpcGuiActions {
   Future<void> reopenTabs(String t1, String t2, { bool iosWorkaround = false }) async {
     // optional iosWorkaround flag: indicates the use of a workaround on iOS for the strange
     // effect when a list does not react on a long press, single press or reorder of items.
-    if (!Platform.isIOS && iosWorkaround) {
+    if (!Platform.isMobile && iosWorkaround) {
       return;
     }
     await openTab(t1);

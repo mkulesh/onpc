@@ -1,8 +1,8 @@
 00:00 +0: loading /work/android/solutions/onkyoControl/onpc-flutter/integration_test/test_session.dart
-Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test date: 2026-12-22 14:28:42.623145
+Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test date: 2026-12-22 19:57:51.639242
 [START - Initial Search]
     Tap: widget with text "192.168.1.80:60128"
-    Result: PASSED in 5 seconds
+    Result: PASSED in 6 seconds
 [END - Initial Search]
 [START - Change Basic Settings]
     [START - Open driver menu: Settings]
@@ -227,7 +227,7 @@ Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test da
             Tap: widget with text "Main"
         [END - Open driver menu: Main]
     [END - Rename zone[1] to To Onkyo]
-    Result: PASSED in 180 seconds
+    Result: PASSED in 182 seconds
 [END - Initial Setup of Denon AVR]
 [START - Building Favourites for Denon AVR]
     [START - Open tab: SHORTCUTS]
@@ -521,7 +521,7 @@ Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test da
     [END - Open context menu: 5 - 93.80 MHz]
     Drag item: BOB! on DAB -> drag Offset(0.0, 300.0)
     Tap: widget with text "Deezer Classic Rock", delay = 5
-    Result: PASSED in 251 seconds
+    Result: PASSED in 258 seconds
 [END - Building Favourites for Denon AVR]
 [START - Initial Setup of Onkyo Box]
     [START - Save connection: My Onkyo Box/192.168.1.81]
@@ -635,7 +635,7 @@ Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test da
         [END - Test slider: Main:]
         Tap: widget with text "OK"
     [END - Set maximum volume]
-    Result: PASSED in 110 seconds
+    Result: PASSED in 112 seconds
 [END - Initial Setup of Onkyo Box]
 [START - Initial Setup of Onkyo Player]
     [START - Save connection: My Onkyo Player/192.168.1.80]
@@ -1013,7 +1013,7 @@ Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test da
     [START - Open tab: LISTEN]
         Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
     [END - Open tab: LISTEN]
-    Result: PASSED in 273 seconds
+    Result: PASSED in 268 seconds
 [END - Building Favourites for Onkyo Player]
 [START - Set Onkyo RI devices]
     Result: PASSED in 0 seconds
@@ -1087,7 +1087,7 @@ Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test da
         Tap: widget with widget matching predicate
         Tap: widget with text "OK"
     [END - Ensure Audio/Video info]
-    Result: PASSED in 75 seconds
+    Result: PASSED in 76 seconds
 [END - Onkyo: Play from USB]
 [START - Onkyo: Play from Queue]
     [START - Open tab: MEDIA]
@@ -1164,7 +1164,7 @@ Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test da
     Tap: widget with text "Track menu"
     Tap: widget with type "ListTile" that are ancestors of widget with text "Remove from My Playlists"
     Tap: widget with text "OK"
-    Result: PASSED in 77 seconds
+    Result: PASSED in 75 seconds
 [END - Onkyo: Play from Deezer]
 [START - Onkyo: Play from DAB]
     [START - Play shortcut: DAB]
@@ -1212,7 +1212,7 @@ Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test da
     Tap: widget with widget matching predicate
     Tap: widget with text "My Onkyo Box"
     Tap: widget with text "OK"
-    Result: PASSED in 32 seconds
+    Result: PASSED in 33 seconds
 [END - Onkyo: Group/Ingroup]
 [START - Onkyo: Device settings]
     [START - Open tab: DEVICE]
@@ -1336,7 +1336,7 @@ Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test da
         Tap: widget with widget matching predicate
         Tap: widget with text "OK"
     [END - Ensure Audio/Video info]
-    Result: PASSED in 104 seconds
+    Result: PASSED in 103 seconds
 [END - Denon: Play from USB]
 [START - Denon: Audio Control for main zone]
     Tap: widget with widget matching predicate
@@ -1425,7 +1425,7 @@ Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test da
     [START - Open tab: LISTEN]
         Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
     [END - Open tab: LISTEN]
-    Result: PASSED in 55 seconds
+    Result: PASSED in 56 seconds
 [END - Denon: Play from Queue]
 [START - Denon: Test HEOS favorites]
     [START - Open tab: MEDIA]
@@ -1470,7 +1470,7 @@ Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test da
         Tap: widget with widget matching predicate
         Tap: widget with type "ListTile" that are ancestors of widget with text "Favorite", delay = 0
     [END - Navigate to media]
-    Result: PASSED in 34 seconds
+    Result: PASSED in 36 seconds
 [END - Denon: Test HEOS favorites]
 [START - Denon: Play from Deezer]
     [START - Open tab: LISTEN]
@@ -1495,7 +1495,7 @@ Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test da
         Tap: widget with widget matching predicate
         Tap: widget with text "OK"
     [END - Ensure Audio/Video info]
-    Result: PASSED in 26 seconds
+    Result: PASSED in 27 seconds
 [END - Denon: Play from Deezer]
 [START - Denon: Hide empty items]
     [START - Open tab: MEDIA]
@@ -1526,7 +1526,7 @@ Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test da
     [END - Open context menu: Muse]
     Initial number of items: 9
     Final number of items: 3
-    Result: PASSED in 42 seconds
+    Result: PASSED in 39 seconds
 [END - Denon: Hide empty items]
 [START - Denon: Change listening modes]
     [START - Change listening mode]
@@ -1643,7 +1643,7 @@ Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test da
     [END - Open context menu: Super-Bright]
     Tap: widget with widget matching predicate
     Tap: widget with text "OK"
-    Result: PASSED in 46 seconds
+    Result: PASSED in 47 seconds
 [END - Denon: Device settings]
 [START - Denon: All zone stereo]
     [START - Open tab: LISTEN]
@@ -1714,7 +1714,7 @@ Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test da
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
     Tap: widget with text "OK"
-    Result: PASSED in 92 seconds
+    Result: PASSED in 93 seconds
 [END - Denon: All zone stereo]
 [START - Denon: Create playlist]
     [START - Open tab: MEDIA]
@@ -1779,7 +1779,7 @@ Test platform: android/UP1A.231005.007.P613XXS8CYE1, app version 2.15.4, test da
         Tap: widget with widget matching predicate
         Tap: widget with type "ListTile" that are ancestors of widget with text "Play List", delay = 0
     [END - Navigate to media]
-    Result: PASSED in 60 seconds
+    Result: PASSED in 61 seconds
 [END - Denon: Create playlist]
 [START - Summary]
     Executed 30 procedures

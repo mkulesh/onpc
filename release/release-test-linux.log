@@ -1,4 +1,4 @@
-Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug 23 16:26:01 UTC 2026, app version 2.15.4, test date: 2026-12-22 15:14:19.000932
+Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug 23 16:26:01 UTC 2026, app version 2.15.4, test date: 2026-12-22 20:43:18.792071
 [START - Initial Search]
     Tap: widget with text "192.168.1.80:60128"
     Result: PASSED in 6 seconds
@@ -345,12 +345,6 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
         Tap: widget with text "Favourite tracks"
         Tap: widget with text "Create shortcut"
     [END - Open context menu: Favourite tracks]
-    [START - Open tab: SHORTCUTS]
-        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
-    [END - Open tab: SHORTCUTS]
-    [START - Open tab: MEDIA]
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
-    [END - Open tab: MEDIA]
     [START - Navigate to media]
         Path: [Return, Radio Channels, Rock<S>Soul & Funk]
         Ensure item in list: Return
@@ -480,12 +474,6 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
         Tap: widget with text "Create shortcut"
     [END - Open context menu: 17 - BOB!]
     Tap: widget with text "FM"
-    [START - Open tab: SHORTCUTS]
-        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
-    [END - Open tab: SHORTCUTS]
-    [START - Open tab: MEDIA]
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
-    [END - Open tab: MEDIA]
     [START - Open context menu: 2 - 89.80 MHz]
         Tap: widget with text "2 - 89.80 MHz"
         Tap: widget with text "Create shortcut"
@@ -526,7 +514,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     [END - Open context menu: 5 - 93.80 MHz]
     Drag item: BOB! on DAB -> drag Offset(0.0, 300.0)
     Tap: widget with text "Deezer Classic Rock", delay = 5
-    Result: PASSED in 212 seconds
+    Result: PASSED in 206 seconds
 [END - Building Favourites for Denon AVR]
 [START - Initial Setup of Onkyo Box]
     [START - Save connection: My Onkyo Box/192.168.1.81]
@@ -755,7 +743,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
         Open previous screen
         Open previous screen
     [END - Change listening modes]
-    Result: PASSED in 79 seconds
+    Result: PASSED in 78 seconds
 [END - Initial Setup of Onkyo Player]
 [START - Building Favourites for Onkyo Player]
     [START - Open tab: SHORTCUTS]
@@ -978,12 +966,6 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
         Tap: widget with text "Русский рок"
         Tap: widget with text "Create shortcut"
     [END - Open context menu: Русский рок]
-    [START - Open tab: SHORTCUTS]
-        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
-    [END - Open tab: SHORTCUTS]
-    [START - Open tab: MEDIA]
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
-    [END - Open tab: MEDIA]
     Tap: widget with text "DAB"
     [START - Open context menu: Playback mode]
         Tap: widget with text "Playback mode"
@@ -1018,7 +1000,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     [START - Open tab: LISTEN]
         Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
     [END - Open tab: LISTEN]
-    Result: PASSED in 238 seconds
+    Result: PASSED in 235 seconds
 [END - Building Favourites for Onkyo Player]
 [START - Set Onkyo RI devices]
     [START - Open tab: RI]
@@ -1117,12 +1099,6 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     Initial list: [[lib/assets/buttons/cmd_return.svg, Return], [lib/assets/buttons/media_item_music.svg, 01-Metal Heart.flac], [lib/assets/buttons/media_item_music.svg, 02-Midnight Mover.flac], [lib/assets/buttons/media_item_music.svg, 03-Up To The Limit.flac], [lib/assets/buttons/media_item_music.svg, 04-Wrong Is Right.flac], [lib/assets/buttons/media_item_music.svg, 05-Screaming For A Love-Bite.flac], [lib/assets/buttons/media_item_music.svg, 06-Too High To Get It Right.flac], [lib/assets/buttons/media_item_music.svg, 07-Dogs On Leads.flac], [lib/assets/buttons/media_item_music.svg, 08-Teach Us To Survive.flac], [lib/assets/buttons/media_item_music.svg, 09-Living For Tonite.flac], [lib/assets/buttons/media_item_music.svg, 10-Bound To Fail.flac], [lib/assets/buttons/media_item_music.svg, 11-Love Child (Live).flac], [lib/assets/buttons/media_item_music.svg, 12-Living For Tonite (Live).flac], [lib/assets/buttons/media_item_music.svg, 01-Intro.flac]]
     Tap: widget with text "01-Metal Heart.flac"
     Waiting "01-Metal Heart.flac" is playing...
-    [START - Open tab: LISTEN]
-        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
-    [END - Open tab: LISTEN]
-    [START - Open tab: MEDIA]
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
-    [END - Open tab: MEDIA]
     Drag item: 06-Too High To Get It Right.flac -> drag Offset(0.0, -600.0)
     [START - Open context menu: 03-Up To The Limit.flac]
         Tap: widget with text "03-Up To The Limit.flac"
@@ -1133,7 +1109,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
         Tap: widget with text "Remove all"
     [END - Open context menu: 07-Dogs On Leads.flac]
     Tap: widget with text "Play Queue | items: 0"
-    Result: PASSED in 48 seconds
+    Result: PASSED in 45 seconds
 [END - Onkyo: Play from Queue]
 [START - Onkyo: Play from Deezer]
     [START - Play shortcut: В.Высоцкий]
@@ -1174,17 +1150,11 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     Tap: 2 widgets with type "ListTile", index 1, delay = 5
     Tap: 2 widgets with type "ListTile", index 1
     Tap: widget with text "Playback mode"
-    [START - Open tab: LISTEN]
-        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
-    [END - Open tab: LISTEN]
-    [START - Open tab: MEDIA]
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
-    [END - Open tab: MEDIA]
     Tap: 2 widgets with type "ListTile", index 1
     Tap: widget with text "Track menu"
     Tap: widget with type "ListTile" that are ancestors of widget with text "Remove from My Playlists"
     Tap: widget with text "OK"
-    Result: PASSED in 65 seconds
+    Result: PASSED in 62 seconds
 [END - Onkyo: Play from Deezer]
 [START - Onkyo: Play from DAB]
     [START - Play shortcut: DAB]
@@ -1232,7 +1202,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     Tap: widget with widget matching predicate
     Tap: widget with text "My Onkyo Box"
     Tap: widget with text "OK"
-    Result: PASSED in 31 seconds
+    Result: PASSED in 32 seconds
 [END - Onkyo: Group/Ingroup]
 [START - Onkyo: Device settings]
     [START - Open tab: DEVICE]
@@ -1258,19 +1228,13 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     [END - Open context menu: Bright]
     Setting text: "Super-Bright", number of fields = 2, field index = 1
     Tap: widget with text "OK"
-    [START - Open tab: RI]
-        Tap: widget with type "Tab" that are ancestors of widget with text "RI"
-    [END - Open tab: RI]
-    [START - Open tab: DEVICE]
-        Tap: widget with type "Tab" that are ancestors of widget with text "DEVICE"
-    [END - Open tab: DEVICE]
     [START - Open context menu: Super-Bright]
         Tap: widget with text "Super-Bright"
         Tap: widget with text "Edit"
     [END - Open context menu: Super-Bright]
     Tap: widget with widget matching predicate
     Tap: widget with text "OK"
-    Result: PASSED in 42 seconds
+    Result: PASSED in 39 seconds
 [END - Onkyo: Device settings]
 [START - Onkyo: Device display]
     [START - Open tab: RC]
@@ -1356,7 +1320,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
         Tap: widget with widget matching predicate
         Tap: widget with text "OK"
     [END - Ensure Audio/Video info]
-    Result: PASSED in 95 seconds
+    Result: PASSED in 96 seconds
 [END - Denon: Play from USB]
 [START - Denon: Audio Control for main zone]
     Tap: widget with widget matching predicate
@@ -1427,12 +1391,6 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     Initial list: [[lib/assets/buttons/cmd_return.svg, Return], [lib/assets/buttons/media_item_music.svg, Accept - Metal Heart], [lib/assets/buttons/media_item_music.svg, Accept - Midnight Mover], [lib/assets/buttons/media_item_music.svg, Accept - Up To The Limit], [lib/assets/buttons/media_item_music.svg, Accept - Wrong Is Right], [lib/assets/buttons/media_item_music.svg, Accept - Screaming For A Love-Bite], [lib/assets/buttons/media_item_music.svg, Accept - Too High To Get It Right], [lib/assets/buttons/media_item_music.svg, Accept - Dogs On Leads], [lib/assets/buttons/media_item_music.svg, Accept - Teach Us To Survive], [lib/assets/buttons/media_item_music.svg, Accept - Living For Tonite], [lib/assets/buttons/media_item_music.svg, Accept - Bound To Fail], [lib/assets/buttons/media_item_music.svg, Accept - Love Child (Live)], [lib/assets/buttons/media_item_music.svg, Accept - Living For Tonite (Live)], [lib/assets/buttons/media_item_music.svg, Muse - Intro]]
     Tap: widget with text "Accept - Metal Heart"
     Waiting "Accept - Metal Heart" is playing...
-    [START - Open tab: LISTEN]
-        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
-    [END - Open tab: LISTEN]
-    [START - Open tab: MEDIA]
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
-    [END - Open tab: MEDIA]
     Drag item: Accept - Too High To Get It Right -> drag Offset(0.0, -600.0)
     [START - Open context menu: Accept - Up To The Limit]
         Tap: widget with text "Accept - Up To The Limit"
@@ -1446,7 +1404,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     [START - Open tab: LISTEN]
         Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
     [END - Open tab: LISTEN]
-    Result: PASSED in 49 seconds
+    Result: PASSED in 45 seconds
 [END - Denon: Play from Queue]
 [START - Denon: Test HEOS favorites]
     [START - Open tab: MEDIA]
@@ -1470,12 +1428,6 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
         Tap: widget with text "Flow"
         Tap: widget with text "Remove from HEOS Favorites"
     [END - Open context menu: Flow]
-    [START - Open tab: LISTEN]
-        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
-    [END - Open tab: LISTEN]
-    [START - Open tab: MEDIA]
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
-    [END - Open tab: MEDIA]
     [START - Navigate to media]
         Path: [_MEDIA_LIST_TOP_LAYER, Deezer, Flow]
         Tap: widget with widget matching predicate
@@ -1491,15 +1443,9 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
         Tap: widget with widget matching predicate
         Tap: widget with type "ListTile" that are ancestors of widget with text "Favorite", delay = 0
     [END - Navigate to media]
-    Result: PASSED in 31 seconds
+    Result: PASSED in 27 seconds
 [END - Denon: Test HEOS favorites]
 [START - Denon: Play from Deezer]
-    [START - Open tab: LISTEN]
-        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
-    [END - Open tab: LISTEN]
-    [START - Open tab: MEDIA]
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
-    [END - Open tab: MEDIA]
     [START - Navigate to media]
         Path: [_MEDIA_LIST_TOP_LAYER, Deezer, My Playlists, Favourite tracks]
         Tap: widget with widget matching predicate
@@ -1516,7 +1462,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
         Tap: widget with widget matching predicate
         Tap: widget with text "OK"
     [END - Ensure Audio/Video info]
-    Result: PASSED in 24 seconds
+    Result: PASSED in 21 seconds
 [END - Denon: Play from Deezer]
 [START - Denon: Hide empty items]
     [START - Open tab: MEDIA]
@@ -1597,7 +1543,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
         Tap: widget with widget matching predicate
         Tap: widget with widget matching predicate
     [END - Change listening mode]
-    Result: PASSED in 44 seconds
+    Result: PASSED in 45 seconds
 [END - Denon: Change listening modes]
 [START - Denon: Play from DAB]
     [START - Play shortcut: BOB! on DAB]
@@ -1652,19 +1598,13 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     [END - Open context menu: Bright]
     Setting text: "Super-Bright", number of fields = 2, field index = 1
     Tap: widget with text "OK"
-    [START - Open tab: SHORTCUTS]
-        Tap: widget with type "Tab" that are ancestors of widget with text "SHORTCUTS"
-    [END - Open tab: SHORTCUTS]
-    [START - Open tab: DEVICE]
-        Tap: widget with type "Tab" that are ancestors of widget with text "DEVICE"
-    [END - Open tab: DEVICE]
     [START - Open context menu: Super-Bright]
         Tap: widget with text "Super-Bright"
         Tap: widget with text "Edit"
     [END - Open context menu: Super-Bright]
     Tap: widget with widget matching predicate
     Tap: widget with text "OK"
-    Result: PASSED in 42 seconds
+    Result: PASSED in 39 seconds
 [END - Denon: Device settings]
 [START - Denon: All zone stereo]
     [START - Open tab: LISTEN]
@@ -1736,7 +1676,7 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     Tap: widget with widget matching predicate
     Tap: widget with widget matching predicate
     Tap: widget with text "OK"
-    Result: PASSED in 69 seconds
+    Result: PASSED in 70 seconds
 [END - Denon: All zone stereo]
 [START - Denon: Create playlist]
     [START - Open tab: MEDIA]
@@ -1783,12 +1723,6 @@ Test platform: linux/Linux 7.1.10-100.fc43.x86_64 #1 SMP PREEMPT_DYNAMIC Sun Aug
     [END - Open context menu: 0 - My test playlist]
     Setting text: "0 - My test playlist1", number of fields = 1, field index = 0
     Tap: widget with text "OK"
-    [START - Open tab: LISTEN]
-        Tap: widget with type "Tab" that are ancestors of widget with text "LISTEN"
-    [END - Open tab: LISTEN]
-    [START - Open tab: MEDIA]
-        Tap: widget with type "Tab" that are ancestors of widget with text "MEDIA"
-    [END - Open tab: MEDIA]
     Tap: widget with text "0 - My test playlist1"
     Tap: widget with text "Ayo - Without You"
     Tap: widget with text "0 - My test playlist1 | items: 12"
