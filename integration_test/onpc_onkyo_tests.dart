@@ -130,7 +130,7 @@ class OnpcOnkyoTests {
 
     // Reorder list
     final String toReorder = "06-Too High To Get It Right.flac";
-    await tu.reopenTabs("LISTEN", "MEDIA", iosWorkaround: true);
+    await tu.reopenTabs("LISTEN", "MEDIA", iosWorkaround: true, ensureAfter: () => find.text(toReorder));
     await tu.dragReorderableItem(toReorder, Offset(0, -600), dragIndex: 2);
     await tu.stepDelaySec(OnpcTestUtils.NORMAL_DELAY);
     list = tu.getListContent();

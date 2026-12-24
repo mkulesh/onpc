@@ -164,14 +164,14 @@ class OnpcTestUtils extends OnpcGuiActions {
     endMethod();
   }
 
-  Future<void> reopenTabs(String t1, String t2, { bool iosWorkaround = false }) async {
+  Future<void> reopenTabs(String t1, String t2, { bool iosWorkaround = false, OnFind? ensureAfter }) async {
     // optional iosWorkaround flag: indicates the use of a workaround on iOS for the strange
     // effect when a list does not react on a long press, single press or reorder of items.
     if (!Platform.isMobile && iosWorkaround) {
       return;
     }
     await openTab(t1);
-    await openTab(t2);
+    await openTab(t2, ensureAfter: ensureAfter);
   }
 
   Future<void> navigateToMedia(List<String> list,
