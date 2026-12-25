@@ -34,8 +34,9 @@
 #     and set "channel": "stable"
 #   - Platform specific requirements:
 #     -- Android: 'adb' (Android Debug Bridge) is required for the --install flag
-#        Gradle: add gradle.properties file in GRADLE_USER_HOME with following content
-#           org.gradle.java.home=<Path to Gradle JDK>
+#        Optional: In order to disable Gradle warnings, add
+#        export GRADLE_OPTS="--enable-native-access=ALL-UNNAMED"
+#        in ~/.zshrc (~/.cshrc)
 #     -- iOS: 'ios-deploy' (via brew) is required for the --install flag:
 #        brew install ios-deploy
 #     -- Linux: Install additional packages:
@@ -199,8 +200,9 @@ move-remote-bundle() {
 # Android Build Method
 build-android() {
     echo "Building Android application..."
+    export GRADLE_OPTS="--enable-native-access=ALL-UNNAMED"
     prepare-build "3.47.9" "android.apk" "mobile" "$@"
-    flutter build apk --release --android-skip-build-dependency-validation --split-per-abi
+    flutter build apk --release --split-per-abi
 
     move-bundle "$(find build/app/outputs/flutter-apk -maxdepth 1 -name "app-arm64-v8a-release.apk" | head -n 1)"
 
